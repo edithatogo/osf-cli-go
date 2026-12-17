@@ -103,3 +103,31 @@ jobs:
           fail_ci_if_error: true
           use_oidc: true
           slug: edithatogo/osf-cli-go
+
+  mcp-container-build:
+    name: MCP container build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - name: Build the pinned MCP container
+        run: docker build --file Dockerfile.mcp --tag osf-mcp:ci .
+      - name: Verify the packaged entrypoint and unprivileged user
+        run: |
+          python3 - <<'PY'
+          import json
+          import subprocess
+
+          image = json.loads(subprocess.check_output(
+              ["docker", "image", "inspect", "osf-mcp:ci"], text=True
+          ))[0]
+          config = image["Config"]
+          assert config["Entrypoint"] == ["/osf-mcp"], config["Entrypoint"]
+          assert config["User"] == "nonroot:nonroot", config["User"]
+          assert image["Os"] == "linux", image["Os"]
+          print("MCP container built with the expected entrypoint and unprivileged user")
+          PY
