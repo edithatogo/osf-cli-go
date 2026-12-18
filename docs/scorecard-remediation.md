@@ -69,12 +69,16 @@ The digest was independently obtained from the
 [exact upstream release metadata](https://api.github.com/repos/modelcontextprotocol/registry/releases/tags/v1.8.37).
 The installer is designed to fail on HTTPS download errors or checksum
 mismatches before extraction. It installs the verified executable in a
-job-specific temporary directory without `sudo`. Local `server.json`
-validation precedes registry authentication and image publication, avoiding
-publication before a failed preflight.
+job-specific temporary directory without `sudo`. The publisher's `server.json`
+preflight precedes registry authentication and image publication, avoiding
+publication before a failed preflight. This is a registry schema/semantic
+validation request: the pinned publisher sends the public descriptor to the
+registry's `/v0/validate` endpoint without publishing it. It is not an offline
+check ([upstream implementation](https://github.com/modelcontextprotocol/registry/blob/v1.8.37/cmd/publisher/commands/validate.go)).
 
 For a future version, update version and independently verified digest together;
-review the upstream release and rerun local validation. A version-only change
+review the upstream release and rerun installer checks and registry validation.
+A version-only change
 must fail checksum verification. This repair addresses an actual tool-download
 risk even though the baseline Pinned-Dependencies check scored 10.
 
@@ -135,7 +139,7 @@ attempt remain unverified. The publisher digest above is verified upstream
 metadata; it is not a claim that the executable was locally downloaded or run.
 
 Further review evidence is recorded in
-[the phase review](../conductor/tracks/repo-quality-automation_20260502/scorecard-review-20261218.md)
+[the phase review](https://github.com/edithatogo/osf-cli-go/blob/renovate/github-actions/conductor/tracks/repo-quality-automation_20260502/scorecard-review-20261218.md)
 and the receiving PR. Run `make check` with the module's preferred Go toolchain,
 actionlint on the workflows, and the publisher install/validation checks.
 Preserve the full `make check` failure if the provider gate is still stale;

@@ -30,12 +30,12 @@ Owner: existing receiving PR #142; central issue
 [repository-standards#59](https://github.com/edithatogo/repository-standards/issues/59).
 Keep the dependency cohort and its provider-validation acceptance boundary above.
 
-- [~] Capture the live baseline, select three proportionate repairs, and record residual decisions in `docs/scorecard-remediation.md`.
-- [~] Scope CI and CodeQL write permissions to their consuming jobs and disable persisted checkout credentials in the changed workflows.
-- [~] Pin and checksum-verify the MCP publisher before extraction, validation, registry login or image publication.
-- [~] Retain one Scorecard artifact per run, preserving SARIF and available JSON with source/run identity; publish API results only for the default branch.
-- [ ] Complete the documented checks and independent review on the repaired candidate; record failures without weakening any gate.
-- [ ] Receive the existing PR through every required check, including fresh provider evidence owned by #153 and actual Codecov acceptance.
-- [ ] Re-measure after receipt, append observed deltas or explicit retry evidence, then reconcile central #59 and the existing child issues.
+- [x] Task: Capture the live baseline, select three proportionate repairs, and record residual decisions in `docs/scorecard-remediation.md` (source `5e106db`).
+- [x] Task: Implement job-scoped CI/CodeQL permissions and disable persisted checkout credentials in the changed workflows (source `5e106db`; receiving acceptance remains open).
+- [x] Task: Implement the pinned, checksum-verified MCP publisher installation before extraction, validation, registry login or image publication (source `5e106db`; runtime acceptance remains open).
+- [x] Task: Implement one Scorecard artifact per run with source/run identity and non-PR default-branch API publication (source `5e106db`; receiving acceptance remains open).
+- [ ] Task: Complete the documented checks and independent review on the repaired candidate; record failures without weakening any gate.
+- [ ] Task: Receive the existing PR through every required check, including fresh provider evidence owned by #153 and actual Codecov acceptance.
+- [ ] Task: Re-measure after receipt, append observed deltas or explicit retry evidence, then reconcile central #59 and the existing child issues.
 
 The first local validation attempt used exact parent `f42560dbe441c2ff07b14a4d58e51fa6e1d14b15`: Go unit tests and baseline actionlint passed. The workspace went offline during race compilation. No completed local race, vet, anti-stub, contract, publisher-install or final-workflow validation is claimed from that interrupted attempt. See the linked decision log and phase review for subsequent source and hosted evidence.

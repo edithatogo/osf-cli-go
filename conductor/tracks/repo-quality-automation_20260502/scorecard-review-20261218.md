@@ -26,9 +26,24 @@
 ## Conductor review
 
 The pinned protocol is `skills/conductor-review/SKILL.md` at official Conductor
-commit `f06add33b598f4262a190f234828dda551db70d7`. Independent source review is
-pending on this exact candidate. Existing task authorization covers review and
-safe repairs; no review approval or merge gate is waived.
+commit `f06add33b598f4262a190f234828dda551db70d7`. An independent read-only reviewer
+inspected immutable source `5e106db2b5aa877f4abd0c020d7b3bb85caf7c9f` through the
+GitHub connection after the workspace became unavailable, including the core
+Conductor context and style guide.
+
+The review identified one factual correction: `mcp-publisher validate` sends the
+public descriptor to the registry's `/v0/validate` endpoint; it is not an offline
+operation. The decision log now states that boundary and links the pinned
+upstream implementation. The workflow order remains valid and unchanged.
+The integrator also replaced the documentation link outside the MkDocs root
+with a GitHub link, added the page to navigation, and made the new plan tasks
+visible to the existing `Task:` parser.
+
+No workflow correctness or security blocker was identified in that source
+review. This is not an approval, completed local test run or receiving gate
+waiver. The four workflow blobs are unchanged from the independently inspected
+source. Final remote source verification and hosted results are recorded in
+PR #142.
 
 ## Status
 
