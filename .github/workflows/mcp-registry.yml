@@ -18,6 +18,27 @@ jobs:
       packages: write
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+
+      - name: Install verified mcp-publisher
+        env:
+          MCP_PUBLISHER_VERSION: v1.8.37
+          MCP_PUBLISHER_SHA256: b02fb3df0a3ae35a1ebcf66cf64f367890360ac7a143c8a2a597f541586be4e4
+        run: |
+          set -euo pipefail
+          install_dir="$(mktemp -d "$RUNNER_TEMP/mcp-publisher.XXXXXX")"
+          archive="$install_dir/mcp-publisher.tar.gz"
+          curl --proto '=https' --tlsv1.2 --fail --show-error --silent --location --retry 3 \
+            "https://github.com/modelcontextprotocol/registry/releases/download/${MCP_PUBLISHER_VERSION}/mcp-publisher_linux_amd64.tar.gz" \
+            --output "$archive"
+          printf '%s  %s\n' "$MCP_PUBLISHER_SHA256" "$archive" | sha256sum --check --strict
+          tar --extract --gzip --file "$archive" --directory "$install_dir" --no-same-owner mcp-publisher
+          chmod 0755 "$install_dir/mcp-publisher"
+          printf '%s\n' "$install_dir" >> "$GITHUB_PATH"
+
+      - name: Validate server.json
+        run: mcp-publisher validate server.json
 
       - name: Set up Docker Buildx
         uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4
@@ -49,14 +70,6 @@ jobs:
             io.modelcontextprotocol.server.name=io.github.edithatogo/osf-cli-go
             org.opencontainers.image.version=${{ steps.meta.outputs.version }}
             org.opencontainers.image.revision=${{ github.sha }}
-
-      - name: Install mcp-publisher
-        run: |
-          curl -L "https://github.com/modelcontextprotocol/registry/releases/latest/download/mcp-publisher_linux_amd64.tar.gz" | tar xz mcp-publisher
-          sudo mv mcp-publisher /usr/local/bin/mcp-publisher
-
-      - name: Validate server.json
-        run: mcp-publisher validate server.json
 
       - name: Publish to MCP Registry
         run: |
