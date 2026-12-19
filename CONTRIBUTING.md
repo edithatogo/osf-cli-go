@@ -2,7 +2,19 @@
 
 ## Local Checks
 
-Run the same checks expected by CI before committing:
+Read [AGENTS.md](AGENTS.md) for repository ownership, compatibility and evidence
+rules. Run the portable core checks from the repository root before committing:
+
+```sh
+go run ./tools/check
+```
+
+The command checks formatting without changing source, runs unit and race tests,
+vet, all seven repository contract tools, the five bounded CI fuzz campaigns,
+compatibility and fresh coverage. It stops on the first failing command. It uses
+the Go installation executing the command. Use `gofmt` separately to fix formatting.
+
+The PowerShell and Make entry points delegate to the same command:
 
 ```powershell
 .\scripts\check.ps1
@@ -14,6 +26,7 @@ On Windows hosts without `gcc`, local race tests cannot run. For local developme
 .\scripts\check.ps1 -AllowRaceSkip
 ```
 
+This is explicitly reported as incomplete local validation; CI refuses the skip.
 GitHub Actions still runs `go test -race ./...` without that bypass.
 
 On systems with `make`:
@@ -21,6 +34,12 @@ On systems with `make`:
 ```sh
 make check
 ```
+
+Hosted `golangci`, `govulncheck`, workflow validation, strict MkDocs, CodeQL,
+dependency review and actual Codecov acceptance remain separate receiving checks.
+The core command does not install those tools or claim their results. See
+[repository maintenance](docs/repository-maintenance.md) for the dependency policy,
+protection observation, recovery procedure and outstanding release gates.
 
 For docs and release-readiness work, also run the CLI help path and the anti-stub scan from the repository root:
 

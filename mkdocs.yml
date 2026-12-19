@@ -24,6 +24,7 @@ nav:
   - Provider release operations: provider-release-operations.md
   - Multi-provider release ADR: adr-001-multi-provider-release-contract.md
   - Development: development.md
+  - Scorecard remediation: scorecard-remediation.md
   - Contributing: contributing.md
   - Release checklist: release-checklist.md
   - MCP roadmap: mcp-roadmap.md

@@ -2,7 +2,8 @@
 
 ## Language And Runtime
 
-- Go 1.26.x, matching the local toolchain currently available in this workspace.
+- Minimum module language version: Go 1.26.0. The preferred toolchain is Go 1.27.5 for the current standard-library security fixes.
+- CI uses golangci-lint v2.16.0, whose upstream release is built with Go 1.27, so it can analyze the preferred toolchain without raising the supported module minimum.
 - Cobra is the approved CLI router for nested commands, help output, command-specific flags, and future completions.
 - Keep dependencies deliberate and documented. Do not add a dependency unless it supports the CLI contract, OSF API integration, testing, release automation, or security/quality gates.
 - Public module path: `github.com/edithatogo/osf-cli-go`.
@@ -65,6 +66,14 @@
 ## Testing
 
 - Unit tests use Go's standard `testing` package.
+- Deterministic generated properties use the standard-library `testing/quick`
+  with checked-in seeds and bounded counts. Metamorphic tests compare documented
+  equivalent representations and changes that must be rejected.
+- Source mutation testing uses upstream Gremlins v0.9.2 as isolated developer/CI
+  tooling, initially scoped to the shared Zenodo identity boundary. It does not
+  become an application dependency. Source mutation and Go input fuzzing have
+  separate claims, budgets and retained reports.
+- Workflow syntax uses upstream actionlint v1.7.12 as isolated tooling.
 - HTTP tests should use `httptest.Server` and fixture JSON instead of live OSF calls.
 - Live API tests, when added, must be opt-in and skipped unless explicit environment variables are present.
 - Concrete repository descriptors must pass the reusable
@@ -85,6 +94,9 @@
   strict parsing, and a dedicated parser fuzz target without live harvesting.
 
 ## Tooling
+
+- PR CI builds the digest-pinned MCP container, resolves its immutable local image ID, and exercises both supported stdio profiles through the existing Go MCP SDK `CommandTransport`. `tools/checkmcpcontainer` enforces nonroot, read-only, network-disabled and resource-bounded execution against the frozen tool fixture and local provider descriptors. The read-only job does not publish an image, and its result is required by the existing `test` context.
+- Container publication has one tag/manual owner, `release-security.yml`, with reusable-only MCP registration. The standard-library Python identity preflight checks the selected tag and descriptor before registry writes. Pinned Syft, the shared Grype action, Docker Buildx and Cosign retain inventory, immutable digest, signature and promotion evidence; advisory PR scans remain distinct from critical release enforcement.
 
 - Format: `go fmt ./...`
 - Test: `go test ./...`

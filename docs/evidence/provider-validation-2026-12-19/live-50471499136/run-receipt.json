@@ -1,0 +1,154 @@
+{
+  "schemaVersion": 1,
+  "scope": "authorized synthetic Zenodo Sandbox validation",
+  "sourceCommit": "4201abcfd0c95749feddc24abea1d81767c9f474",
+  "sourceTree": "285f647e6a001d696c7ebaadb8bdabfa3b9d9103",
+  "runId": 50471499136,
+  "runAttempt": 1,
+  "runUrl": "https://github.com/edithatogo/osf-cli-go/actions/runs/50471499136",
+  "branch": "renovate/github-actions",
+  "event": "workflow_dispatch",
+  "startedAt": "2026-12-19T09:35:33Z",
+  "completedObservation": "2026-12-19T09:43:42Z",
+  "conclusion": "failure",
+  "inputs": {
+    "zenodo_transfer": true,
+    "zenodo_publication": true,
+    "cross_provider_copy": true,
+    "osf_production": false
+  },
+  "jobs": [
+    {
+      "id": 155733397148,
+      "name": "zenodo-publication",
+      "html_url": "https://github.com/edithatogo/osf-cli-go/actions/runs/50471499136/job/155733397148",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-19T09:43:23Z",
+      "completed_at": "2026-12-19T09:43:41Z"
+    },
+    {
+      "id": 155733397362,
+      "name": "cross-provider-copy",
+      "html_url": "https://github.com/edithatogo/osf-cli-go/actions/runs/50471499136/job/155733397362",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-19T09:39:46Z",
+      "completed_at": "2026-12-19T09:40:18Z"
+    },
+    {
+      "id": 155733397438,
+      "name": "offline-report",
+      "html_url": "https://github.com/edithatogo/osf-cli-go/actions/runs/50471499136/job/155733397438",
+      "status": "completed",
+      "conclusion": "failure",
+      "started_at": "2026-12-19T09:35:59Z",
+      "completed_at": "2026-12-19T09:36:09Z"
+    },
+    {
+      "id": 155733397526,
+      "name": "zenodo-transfer",
+      "html_url": "https://github.com/edithatogo/osf-cli-go/actions/runs/50471499136/job/155733397526",
+      "status": "completed",
+      "conclusion": "failure",
+      "started_at": "2026-12-19T09:40:49Z",
+      "completed_at": "2026-12-19T09:41:04Z"
+    },
+    {
+      "id": 155733399000,
+      "name": "osf-production",
+      "html_url": "https://github.com/edithatogo/osf-cli-go/actions/runs/50471499136/job/155733399000",
+      "status": "completed",
+      "conclusion": "skipped",
+      "started_at": "2026-12-19T09:35:35Z",
+      "completed_at": "2026-12-19T09:35:34Z"
+    }
+  ],
+  "artifacts": [
+    {
+      "artifactId": 17303690164,
+      "artifactName": "cross-provider-evidence-4201abcfd0c95749feddc24abea1d81767c9f474-50471499136-1",
+      "artifactUrl": "https://github.com/edithatogo/osf-cli-go/actions/runs/50471499136/artifacts/17303690164",
+      "archiveSHA256": "sha256:4c7f4af218a5a85333aec1b6034331f5d313f8c6aa46f163f2571f93d219f59d",
+      "expiresAt": "2027-03-19T09:35:34Z",
+      "path": "docs/evidence/provider-validation-2026-12-19/live-50471499136/cross-provider-evidence.md",
+      "sha256": "sha256:37105264003ac7a461997de3734dd4e1b9ba732622fecd0ec98af40f50eb22c0",
+      "modified": false
+    },
+    {
+      "artifactId": 17303656274,
+      "artifactName": "zenodo-publication-evidence-4201abcfd0c95749feddc24abea1d81767c9f474-50471499136-1",
+      "artifactUrl": "https://github.com/edithatogo/osf-cli-go/actions/runs/50471499136/artifacts/17303656274",
+      "archiveSHA256": "sha256:21dc8acd7da4b007ffa00dd8d527ebe2b2416a0c17c832121f13a5b065fde8d2",
+      "expiresAt": "2027-03-19T09:35:34Z",
+      "path": "docs/evidence/provider-validation-2026-12-19/live-50471499136/zenodo-publication-evidence.md",
+      "sha256": "sha256:4aeb1253d9b1fcafde0506d56e481068a662945aec79f47b2db25b7bdfba9cc0",
+      "modified": false
+    },
+    {
+      "artifactId": 17303352081,
+      "artifactName": "zenodo-transfer-evidence-4201abcfd0c95749feddc24abea1d81767c9f474-50471499136-1",
+      "artifactUrl": "https://github.com/edithatogo/osf-cli-go/actions/runs/50471499136/artifacts/17303352081",
+      "archiveSHA256": "sha256:6720cdd705c9b793b8158e42a3fb34cd5abcfca6bd3ebe137ce7c52dab47fe74",
+      "expiresAt": "2027-03-19T09:35:34Z",
+      "path": "docs/evidence/provider-validation-2026-12-19/live-50471499136/zenodo-transfer-failed-evidence.md",
+      "sha256": "sha256:d1a9aaf32af91290bd2031ff555732123114d40bff93e7aff1aba4f2e5f571ef",
+      "modified": false
+    }
+  ],
+  "acceptedClaims": [
+    "zenodo-sandbox-publication",
+    "cross-provider-sandbox-copy"
+  ],
+  "rejectedClaims": [
+    "zenodo-sandbox-transfer"
+  ],
+  "transferFailure": {
+    "stage": "initial verified download; resumable check not reached",
+    "cause": "download redirect rejected by API-origin policy",
+    "downloadHost": "zenodo-download-test.cern.ch",
+    "create": "passed",
+    "upload": "passed",
+    "cleanup": "passed; disposable draft deleted",
+    "signedURLRetained": false
+  },
+  "publication": {
+    "record": "https://sandbox.zenodo.org/records/667120",
+    "state": "published-retained",
+    "publishedDOI": "10.5072/zenodo.667120",
+    "reservedDOIAsReturned": "10.5281/zenodo.667120",
+    "newVersionDraftId": "667121",
+    "newVersionDraftDiscarded": true,
+    "publicUIVerification": {
+      "observedOn": "2026-12-19",
+      "version": "v1",
+      "access": "Open",
+      "file": "validation.txt",
+      "bytes": 49,
+      "md5": "e56d7e88f95b361e7ccb3f0fac498947",
+      "license": "CC-BY-4.0"
+    },
+    "originalCleanupLabel": "Generic redaction obscures the not-applicable-published label. Published state, completed audits and public record inspection establish retention; the receipt is unchanged."
+  },
+  "copy": {
+    "destinationDraftId": "667114",
+    "execution": "completed",
+    "published": false,
+    "compensation": "compensated",
+    "draftDeleted": true
+  },
+  "offlineReport": "Expected failure on the then-stale manifest. The independent live jobs are assessed separately; the overall run is not claimed as a pass.",
+  "credentialHandling": {
+    "valuesRetained": false,
+    "distinctSandboxScopes": true,
+    "transferCopyScopes": [
+      "deposit:write"
+    ],
+    "publicationScopes": [
+      "deposit:write",
+      "deposit:actions"
+    ],
+    "waitTimersPreserved": true,
+    "productionOSFRequested": false
+  }
+}

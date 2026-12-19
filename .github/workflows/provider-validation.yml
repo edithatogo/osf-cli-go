@@ -36,13 +36,19 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7
-      - uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
+      - name: Harden the runner (audit outbound calls)
+        uses: step-security/harden-runner@1d88384fd173af6ecb012dfd0264a306b711241a # v2.22.4
+        with:
+          egress-policy: audit
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
           go-version-file: go.mod
       - name: Validate and render provider claims
         run: go run ./tools/checkproviderrelease -report provider-validation-report.md
-      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: provider-validation-report
           path: provider-validation-report.md
@@ -53,8 +59,14 @@ jobs:
     environment: provider-sandbox
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7
-      - uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
+      - name: Harden the runner (audit outbound calls)
+        uses: step-security/harden-runner@1d88384fd173af6ecb012dfd0264a306b711241a # v2.22.4
+        with:
+          egress-policy: audit
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
           go-version-file: go.mod
       - name: Validate disposable Zenodo transfer
@@ -62,10 +74,12 @@ jobs:
           ZENODO_SANDBOX_VALIDATION: "1"
           ZENODO_TOKEN: ${{ secrets.ZENODO_SANDBOX_TOKEN }}
         run: go run ./tools/zenodosandboxvalidation -live -evidence zenodo-transfer-evidence.md
-      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        if: always()
         with:
-          name: zenodo-transfer-evidence
+          name: zenodo-transfer-evidence-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
           path: zenodo-transfer-evidence.md
+          if-no-files-found: error
 
   zenodo-publication:
     if: inputs.zenodo_publication
@@ -73,8 +87,14 @@ jobs:
     environment: provider-sandbox-publication
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7
-      - uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
+      - name: Harden the runner (audit outbound calls)
+        uses: step-security/harden-runner@1d88384fd173af6ecb012dfd0264a306b711241a # v2.22.4
+        with:
+          egress-policy: audit
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
           go-version-file: go.mod
       - name: Validate Zenodo publication lifecycle
@@ -82,10 +102,12 @@ jobs:
           ZENODO_PUBLICATION_VALIDATION: "1"
           ZENODO_TOKEN: ${{ secrets.ZENODO_SANDBOX_PUBLICATION_TOKEN }}
         run: go run ./tools/zenodopublicationvalidation -live -evidence zenodo-publication-evidence.md
-      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        if: always()
         with:
-          name: zenodo-publication-evidence
+          name: zenodo-publication-evidence-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
           path: zenodo-publication-evidence.md
+          if-no-files-found: error
 
   cross-provider-copy:
     if: inputs.cross_provider_copy
@@ -93,8 +115,14 @@ jobs:
     environment: provider-sandbox
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7
-      - uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
+      - name: Harden the runner (audit outbound calls)
+        uses: step-security/harden-runner@1d88384fd173af6ecb012dfd0264a306b711241a # v2.22.4
+        with:
+          egress-policy: audit
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
           go-version-file: go.mod
       - name: Validate disposable cross-provider copy
@@ -102,10 +130,12 @@ jobs:
           CROSS_PROVIDER_SANDBOX_VALIDATION: "1"
           ZENODO_TOKEN: ${{ secrets.ZENODO_SANDBOX_TOKEN }}
         run: go run ./tools/crossprovidervalidation -live -evidence cross-provider-evidence.md
-      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        if: always()
         with:
-          name: cross-provider-evidence
+          name: cross-provider-evidence-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
           path: cross-provider-evidence.md
+          if-no-files-found: error
 
   osf-production:
     if: inputs.osf_production
@@ -113,8 +143,14 @@ jobs:
     environment: provider-production
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7
-      - uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
+      - name: Harden the runner (audit outbound calls)
+        uses: step-security/harden-runner@1d88384fd173af6ecb012dfd0264a306b711241a # v2.22.4
+        with:
+          egress-policy: audit
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
           go-version-file: go.mod
       - name: Validate disposable OSF project
@@ -124,7 +160,7 @@ jobs:
           OSF_TOKEN: ${{ secrets.OSF_VALIDATION_TOKEN }}
           OSF_VALIDATE_PROJECT: ${{ secrets.OSF_VALIDATE_PROJECT }}
         run: go run ./tools/livevalidation -live -evidence osf-production-evidence.md
-      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: osf-production-evidence
           path: osf-production-evidence.md

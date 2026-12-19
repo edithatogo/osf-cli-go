@@ -25,25 +25,25 @@ Required local files:
 - `server.json`
 - `Dockerfile.mcp`
 
-Publish flow:
+Local build example for the current descriptor version:
 
 ```powershell
 docker build -f Dockerfile.mcp -t ghcr.io/edithatogo/osf-cli-go-osf-mcp:0.3.2 .
-docker push ghcr.io/edithatogo/osf-cli-go-osf-mcp:0.3.2
-mcp-publisher login github
-mcp-publisher publish
 ```
 
-CI publish flow:
+For an approved new release, update the descriptor and versioned distribution
+metadata, then select or push its matching `v<version>` tag. Do not reuse the
+historical tag shown below. `.github/workflows/release-security.yml` is the sole
+container publication workflow. It validates the selected tag and descriptor,
+builds an immutable candidate, enforces the critical vulnerability gate, signs
+and verifies the exact digest, and promotes it without rebuilding.
 
-```powershell
-git tag v0.3.2
-git push origin v0.3.2
-```
-
-The `.github/workflows/mcp-registry.yml` workflow builds and pushes the GHCR
-image, validates `server.json`, and publishes to the official MCP Registry with
-GitHub OIDC.
+Only after promotion succeeds does the reusable
+`.github/workflows/mcp-registry.yml` verify the descriptor tag and trusted signature,
+then run `mcp-publisher publish server.json` with GitHub OIDC. It has no independent
+tag or manual publishing trigger. See the
+[container qualification policy](../docs/container-vulnerability-checks.md) for
+the evidence and acceptance boundaries.
 
 Published official MCP Registry entry:
 - `io.github.edithatogo/osf-cli-go`

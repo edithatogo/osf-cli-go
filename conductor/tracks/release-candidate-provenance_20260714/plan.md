@@ -18,3 +18,19 @@
 - [x] Task: Publish dated evidence and update the release checklist and launch review. (5a1004c)
 - [x] Task: Block the v1.0 tag until every required verification passes or has an explicit decision. (5a1004c)
 - [x] Task: Conductor - User Manual Verification 'Launch decision' (Protocol in workflow.md) (5a1004c)
+
+## Phase 4: Container publication boundary and runtime qualification — 2026-12-19
+
+Owner: existing PR #154, following the runtime gap retained by #132. Historical
+phase evidence above remains bound to its original source and release.
+
+- [~] Task: Make `release-security.yml` the sole tag/manual container publisher, with descriptor/tag preflight, immutable child scanning, verified Cosign identity, unchanged-digest promotion and reusable-only registry registration. Source implemented; receiving qualification remains pending.
+- [~] Task: Exercise the actual locally built image with the existing MCP SDK under network-disabled, nonroot, read-only and resource-bounded Docker settings; require both protocol profiles and the frozen 23-tool contract. Source and focused policy tests are prepared; actual Docker execution requires hosted PR CI.
+- [x] Task: Preserve the current action/image pins and the verified MCP publisher archive digest; retain original #154 advisory archive and released-image monitoring semantics without adding an architecture.
+- [~] Task: Complete the independent source review and the required receiving checks; attach actual current-head OCI/runtime artifacts and retain all failed attempts. Independent source review is clean after the duplicate-registry receipt repair; hosted receiving checks remain pending.
+- [ ] Task: Qualify any future release only after separate release authorization, with actual scan, signature, promotion and registry receipts. No release or registry publication is part of this source repair.
+
+See `phase-4-review.md` for executed focused checks, limitations and the required
+CI dependency failure guard. The existing required `test` context must use
+`always()` and explicitly fail unless container qualification succeeded; a bare
+dependency would allow an unacceptable skipped required job.

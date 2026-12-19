@@ -1,11 +1,11 @@
 module github.com/edithatogo/osf-cli-go
 
-go 1.26
+go 1.26.0
 
-toolchain go1.26.5
+toolchain go1.27.5
 
 require (
-	github.com/modelcontextprotocol/go-sdk v1.7.0
+	github.com/modelcontextprotocol/go-sdk v1.9.1
 	github.com/spf13/cobra v1.10.2
 )
 
