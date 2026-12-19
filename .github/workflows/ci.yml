@@ -45,7 +45,7 @@ jobs:
       - name: Enforce scoped source mutations
         uses: ./.github/actions/source-mutation
       - name: Gate introduced privacy and secret findings
-        uses: edithatogo/repository-standards/.github/actions/privacy-secrets@985503bc8eae58e7d6ef36a6e5427d0077e0193c
+        uses: edithatogo/repository-standards/.github/actions/privacy-secrets@a0f13890bf1dc6e1a5b197fb33e8415eddbb5cf8
         with:
           profile: repository
       - name: Coverage summary

@@ -80,9 +80,11 @@ retains weekly/manual full audits. The [19 December full audit](https://github.c
 remains failed: five generic-key matches were traced to two package-path references,
 two synthetic local test fixtures and one derived idempotency identifier. The exact
 reviews in [central #611](https://github.com/edithatogo/repository-standards/pull/611)
-have been independently replayed with the actual scanner and tested against identity
-mismatches and unreviewed neighbors. Producer and consumer receiving, including the
-new full-ref audit, are recorded separately in [#131](https://github.com/edithatogo/osf-cli-go/issues/131);
+were received as `a0f13890bf1dc6e1a5b197fb33e8415eddbb5cf8` after canonical policy,
+CodeQL, behavioral checks, the full shared action canary, the actual five-identity
+source replay and both image qualifications passed. Both consumer callers now pin
+that received source. The standalone caller explicitly requests full mode; current
+consumer checks and the new full-ref audit are recorded in [#131](https://github.com/edithatogo/osf-cli-go/issues/131);
 no consumer ignore or historical rewrite is introduced. Presidio reported
 zero blocking findings, 34 advisories, and two explicit coverage gaps (a binary
 logo and a submodule). Those observations are not a complete privacy clearance.
