@@ -92,3 +92,11 @@ is separate and is not established by container signatures.
 - Publication claim: none.
 - Next step: finish independent review, receive the existing PR through all
   unchanged protected checks, and inspect its actual OCI/runtime artifacts.
+
+## Initial actual hosted runtime evidence
+
+[CI 50483763651](https://github.com/edithatogo/osf-cli-go/actions/runs/50483763651), job `155771274595`, passed the actual container runtime on head `b3c56d1d6e8733b3818159c18d3a413b59b9d741`. Its checkout `ce4a7e0ca9725384a928a59fb0f7e966e9f766e4` has the same tree `79d39ac0c7ae407757d07f98a7ffd2aa35083eca`. The downloaded 679-byte artifact `17308525347` matches SHA-256 `45db7eba736868c72b1d59810be91b7e7f1e543311d881e64e3e6aca63284533`.
+
+Both supported profiles passed with 23 tools, OSF/Zenodo local descriptors, user 65532:65532, no network, read-only root, no mounts, dropped capabilities, no-new-privileges and the required resource limits. Both containers exited with status 0 without OOM and were removed. This is actual PR-image evidence, not a release receipt. Hosted lint subsequently identified only a capitalized error message; its wording was normalized before the final composition.
+
+The final composition also includes reviewed downloadable-artifact provenance source and its complete-inventory helper. Focused helper tests and ShellCheck-backed actionlint passed. Actual attestations and publication remain pending their separately authorized release, and the combined PR requires fresh hosted checks.

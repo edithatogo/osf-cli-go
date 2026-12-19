@@ -328,7 +328,7 @@ func validateRuntime(info containerInfo, image string) error {
 		!slices.Equal(host.CapDrop, []string{"ALL"}) || len(host.CapAdd) != 0 ||
 		!noNewPrivileges || len(host.Binds) != 0 || len(info.Mounts) != 0 ||
 		host.Memory != 128*1024*1024 || host.NanoCpus != 1_000_000_000 || host.PidsLimit != 64 {
-		return errors.New("Docker runtime does not enforce the reviewed isolation and resource limits")
+		return errors.New("container runtime does not enforce the reviewed isolation and resource limits")
 	}
 	return nil
 }

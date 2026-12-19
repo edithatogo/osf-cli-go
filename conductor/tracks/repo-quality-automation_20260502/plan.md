@@ -20,7 +20,7 @@
 - [x] Task: Extend the five existing fuzz targets with native-JSON preservation and resumption-token invariants; all inputs synthetic and bounded.
 - [x] Task: Move input fuzzing campaigns to a path-scoped PR/scheduled/manual workflow with time, worker and memory budgets and retained reproducers.
 - [x] Task: Execute the seven targets, ordinary/race tests, vet and anti-stub checks and record the exact toolchain/results in `phase-4-review.md`.
-- [ ] Task: Verify hosted checks on the candidate head before admission.
+- [x] Task: Verify hosted checks on the candidate head before admission (f20ed8ed; received through #155 as 510134cb).
 
 No live provider validation, credentials, release action or toolchain upgrade is part of this phase. PR #152 separately owns the Go security toolchain update.
 
@@ -99,8 +99,8 @@ Owner: existing PR #151 and issue #132. Preserve the separate #131 testing owner
 - [x] Task: Inherit the central Renovate preset, retain explicit manual receiving, and preserve the deliberate Go minimum independently from toolchain updates.
 - [x] Task: Reconcile the original runner-audit proposal with current action pins, current provider receipts and the deployed privacy caller; keep the obsolete duplicate update-bot configuration out.
 - [x] Task: Review the source and workflow assembly independently and preserve local resource failures and recovery provenance.
-- [ ] Task: Obtain fresh hosted validation of the assembled candidate, including the full race suite, required privacy gate, strict docs, lint, dependency review and actual Codecov.
-- [ ] Task: Receive the existing PR normally and record its exact source/check identities in #132 before claiming completed operational acceptance.
+- [x] Task: Obtain fresh hosted validation of the assembled candidate, including the full race suite, required privacy gate, strict docs, lint, dependency review and actual Codecov (670062f5; CI 50481996739).
+- [x] Task: Receive the existing PR normally and record its exact source/check identities for #132 (PR #151 received as 9f7b9584; operational release and recovery acceptance remain separate).
 
 The [source review record](../../../docs/evidence/standards-followthrough-review-2026-12-19.md) describes the prepared candidate. It does not convert interrupted local compilations or the failed full-history privacy audit into passes.
 
@@ -108,11 +108,15 @@ The [source review record](../../../docs/evidence/standards-followthrough-review
 
 Owner: existing PR #155 and issue #131.
 
-- [~] Task: Add fixed-seed property and metamorphic assertions for provider-qualified identities and native metadata, with synthetic offline inputs.
-- [~] Task: Add bounded source mutation testing with pinned upstream Gremlins, explicit efficacy/coverage gates and retained nonempty reports; keep input fuzzing separately named.
-- [~] Task: Add immutable actionlint execution and reconcile the seven fuzz target pins and artifact policy.
-- [ ] Task: Review the scope, exclusions, failure evidence and runtime budget; rerun targeted tests and source mutations after fixes.
-- [ ] Task: Receive current-head hosted checks and the existing privacy caller before closing #131.
+- [x] Task: Add fixed-seed property and metamorphic assertions for provider-qualified identities and native metadata, with synthetic offline inputs.
+- [x] Task: Add bounded source mutation testing with pinned upstream Gremlins, explicit efficacy/coverage gates and retained nonempty reports; keep input fuzzing separately named.
+- [x] Task: Add immutable actionlint execution and reconcile the seven fuzz target pins and artifact policy.
+- [x] Task: Review the scope, exclusions, failure evidence and runtime budget; rerun targeted tests and source mutations after fixes (all protected checks and the real 31-mutant report passed on f20ed8ed).
+- [x] Task: Receive current-head testing checks and the required introduced-change privacy gate (#155 received as 510134cb). The separate historical-audit reconciliation remains owned by central #611 and the receiving record in #131.
 
 The completed #142 provider receipts and Go toolchain repair are inherited from
 current master. This phase does not replay live validations or publish releases.
+
+## Testing receiving record: 2026-12-19
+
+PR #151 was received as `9f7b9584d16ecf0ae625c825f2a7133e3e0b9ee9` from tested head `670062f5`. PR #155 was received as `510134cb9367da6e993a6e2e076af11dab719643` from tested head `f20ed8ed`; its tree is `be1b40e01757853794eccc5008a89508a2167db7`. [CI 50482876651](https://github.com/edithatogo/osf-cli-go/actions/runs/50482876651) passed the full core, genuine source mutation, required introduced-change privacy and coverage. The independent Codecov app also passed. [Seven 30-second fuzz campaigns](https://github.com/edithatogo/osf-cli-go/actions/runs/50482876653) passed, with 4,853,653 executions in total. The downloaded mutation artifact contains 31 actual killed mutants, 100% efficacy/coverage, and no failure counters. Full-history privacy findings and future release operations are not inferred from these bounded testing results.

@@ -59,10 +59,10 @@ not itself close the remaining operational acceptance:
 
 | Capability | Required evidence |
 | --- | --- |
-| New maintenance source | Current-head core, workflow, lint, security, documentation and Codecov checks; ordinary protected receiving |
-| Container runtime and protocol | A read-only run of the actual built image with nonroot/read-only restrictions and a genuine MCP initialize/list exchange; metadata inspection alone is insufficient |
+| Maintenance source | PR #151 received as `9f7b9584` after all protected contexts and independent Codecov passed; PR #155 adds the received deterministic testing gates |
+| Container runtime and protocol | The required `test` job depends on successful isolated image qualification: two MCP protocol profiles, the frozen 23-tool contract, local capabilities, shutdown and cleanup; retain the actual current-source runtime artifact |
 | Container vulnerability gate | Existing [PR #154](https://github.com/edithatogo/osf-cli-go/pull/154) retains its advisory input scan and separate enforcement/signing/promotion acceptance |
-| Downloadable binary/MCPB/ZIP provenance | Signed attestations bound to each exact artifact digest, source and trusted builder, then independent cryptographic verification; existing container Cosign evidence does not cover these assets |
+| Downloadable binary/MCPB/ZIP provenance | The [artifact provenance implementation](artifact-provenance.md) validates exact subject inventories and bytes before attestation/upload; actual signed release subjects and independent downloaded-file verification remain required |
 | Owner emergency recovery | Separately authorized setting-change and restoration readback; no live drill or bypass is claimed |
 | Offline security runner | Existing [PR #149](https://github.com/edithatogo/osf-cli-go/pull/149) remains gated on its isolated runner/image/model and real scanner qualification |
 
@@ -78,9 +78,12 @@ Introduced privacy and secret findings are blocking steps in the existing requir
 `test` job, using the immutable central action. The standalone privacy workflow
 retains weekly/manual full audits. The [19 December full audit](https://github.com/edithatogo/osf-cli-go/actions/runs/50479678036)
 remains failed: five generic-key matches were traced to two package-path references,
-two synthetic local test fixtures and one derived idempotency identifier. Narrow
-central scanner/profile handling still needs reviewed tests and a new qualified
-pin; no consumer ignore or historical rewrite is introduced. Presidio reported
+two synthetic local test fixtures and one derived idempotency identifier. The exact
+reviews in [central #611](https://github.com/edithatogo/repository-standards/pull/611)
+have been independently replayed with the actual scanner and tested against identity
+mismatches and unreviewed neighbors. Producer and consumer receiving, including the
+new full-ref audit, are recorded separately in [#131](https://github.com/edithatogo/osf-cli-go/issues/131);
+no consumer ignore or historical rewrite is introduced. Presidio reported
 zero blocking findings, 34 advisories, and two explicit coverage gaps (a binary
 logo and a submodule). Those observations are not a complete privacy clearance.
 

@@ -32,3 +32,9 @@ The [full-history privacy run](https://github.com/edithatogo/osf-cli-go/actions/
 ## Residual operational scope
 
 Actual downloadable-asset provenance, container runtime/protocol and promotion qualification, the isolated offline runner, and any owner-authorized emergency setting-change drill retain their existing acceptance. No image, release, provider operation, protection change or paid runner is part of this checkpoint.
+
+## Completed protected receiving
+
+The final candidate `670062f52e1e8b9b1a935b95ec1c9372dca508a7` passed every required context and the independent Codecov app. [CI 50481996739](https://github.com/edithatogo/osf-cli-go/actions/runs/50481996739) ran Go 1.27.5, the full unit/race suite, vet, all seven contracts, five short fuzz campaigns, compatibility and fresh coverage. Introduced-change privacy had zero blocking findings and one advisory across 29/29 selected files. The actual MCP container build passed; runtime protocol qualification was still a separate follow-through at this checkpoint.
+
+Hosted lint found ignored progress-writer errors and deprecated `runtime.GOROOT` use. The corrected command propagates writer errors and resolves the repository-selected toolchain with `go env GOROOT`, requiring an absolute root and using its paired Go/gofmt executables. After the fixes, all protected checks passed. PR #151 was received normally as `9f7b9584d16ecf0ae625c825f2a7133e3e0b9ee9`; receiving and tested trees both equal `aaeb8140efd5ed4317b517a27709c0146f2f3830`. There were no unresolved threads, protection changes or bypasses.
