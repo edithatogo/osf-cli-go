@@ -1,0 +1,375 @@
+{
+  "schemaVersion": 1,
+  "baseCommit": "4201abcfd0c95749feddc24abea1d81767c9f474",
+  "sourceFiles": [
+    {
+      "path": "internal/zenodotransfer/client.go",
+      "sha256": "3c07ea194090bebe5c2f1c5fa827920a8eff831b9a9a5a1714c0be14b3efa8a9",
+      "git_blob_sha1": "bd0f66010475c419bd80f3e5925ba04b8a23b4b0",
+      "bytes": 31151
+    },
+    {
+      "path": "internal/zenodotransfer/download_http.go",
+      "sha256": "cc14bc555b99a920315c0648a32463681d1cdfbfb2b8342a7720229d5b08b8fd",
+      "git_blob_sha1": "b5e59441580d1aaa10df22672b7f1fc2debdb38d",
+      "bytes": 3585
+    },
+    {
+      "path": "internal/zenodotransfer/download_http_test.go",
+      "sha256": "8d15784097cdf0a4ca801e727df3e57e005cc6d51a90229c3e7cc3a0129c3322",
+      "git_blob_sha1": "dfe96593be29bfaf12a8b6dc38b660010ad301cf",
+      "bytes": 13566
+    }
+  ],
+  "scope": "full current working tree after scoped Sandbox download redirect repair",
+  "goVersion": "go version go1.27.5 linux/amd64",
+  "completedAt": "2026-12-19T09:55:27.194264+00:00",
+  "fullReceiptSHA256": "sha256:75bd9f9a83755bb63412b15786e0dba4a4118d8a5bc4eb252a87c8a870b692af",
+  "sourceInventorySHA256": "373fad81bf789ad08d49e37db06b083442f21b4305d69d57379c3c4572b83dfa",
+  "sourceInventoryUnchanged": true,
+  "wholeInputInventoryUnchangedDuringTests": true,
+  "summary": {
+    "checks": 13,
+    "passed": 12,
+    "failed": [
+      "provider-release"
+    ]
+  },
+  "unitPassedTestEventsIncludingSubtests": 802,
+  "racePackagesWithTests": 29,
+  "racePackagesWithoutTests": 4,
+  "statementCoveragePercent": 77.0,
+  "coverageProfileSHA256": "7354468cee2d69997a4bba30c7d6d8af897a022057b206051015460674a65b88",
+  "liveProviderCalls": false,
+  "fuzzRepeated": false,
+  "checks": [
+    {
+      "name": "formatting",
+      "exit_code": 0,
+      "duration_seconds": 0.061,
+      "logs": [
+        {
+          "path": "formatting.stdout.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "formatting.stderr.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "passed": true,
+      "command": [
+        "/workspace/scratch/58f9ca7de6be/tooling/go/bin/gofmt",
+        "-l",
+        "all 123 Go files enumerated in the full receipt"
+      ],
+      "commandPresentation": "file list summarized; exact argv retained in full receipt"
+    },
+    {
+      "name": "unit-coverage",
+      "exit_code": 0,
+      "duration_seconds": 7.298,
+      "logs": [
+        {
+          "path": "unit-coverage.stdout.log",
+          "bytes": 992588,
+          "sha256": "e878c93ada4aef9fa5152a66c813629b34a68c77f2fa531436fbd41543bcc259"
+        },
+        {
+          "path": "unit-coverage.stderr.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "passed": true,
+      "packages": {
+        "pass": 32,
+        "fail": 0,
+        "skip": 1
+      },
+      "test_pass_events_including_subtests": 802,
+      "test_fail_events_including_subtests": 0,
+      "test_skip_events_including_subtests": 0,
+      "command": [
+        "/workspace/scratch/58f9ca7de6be/tooling/go/bin/go",
+        "test",
+        "-json",
+        "-count=1",
+        "-coverprofile=/workspace/scratch/58f9ca7de6be/download-fix-evidence/full-validation/coverage.out",
+        "./..."
+      ]
+    },
+    {
+      "name": "coverage-summary",
+      "exit_code": 0,
+      "duration_seconds": 0.135,
+      "logs": [
+        {
+          "path": "coverage-summary.stdout.log",
+          "bytes": 57632,
+          "sha256": "2b31c3a5152539e2b89f427dc081959815f6bb07e45f46005490fca9c32925cc"
+        },
+        {
+          "path": "coverage-summary.stderr.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "passed": true,
+      "coverage_total_line": "total:\t\t\t\t\t\t\t\t\t\t\t(statements)\t\t\t\t77.0%",
+      "command": [
+        "/workspace/scratch/58f9ca7de6be/tooling/go/bin/go",
+        "tool",
+        "cover",
+        "-func=/workspace/scratch/58f9ca7de6be/download-fix-evidence/full-validation/coverage.out"
+      ]
+    },
+    {
+      "name": "race",
+      "exit_code": 0,
+      "duration_seconds": 15.625,
+      "logs": [
+        {
+          "path": "race.stdout.log",
+          "bytes": 2193,
+          "sha256": "c0c1a106be4dc6f2267b2a322db5d136bf5a15d5e81bbb487f6872c8a9408e2f"
+        },
+        {
+          "path": "race.stderr.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "passed": true,
+      "package_pass_lines": 29,
+      "package_fail_lines": 0,
+      "packages_without_tests": 4,
+      "command": [
+        "/workspace/scratch/58f9ca7de6be/tooling/go/bin/go",
+        "test",
+        "-race",
+        "-count=1",
+        "./..."
+      ]
+    },
+    {
+      "name": "vet",
+      "exit_code": 0,
+      "duration_seconds": 0.523,
+      "logs": [
+        {
+          "path": "vet.stdout.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "vet.stderr.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "passed": true,
+      "command": [
+        "/workspace/scratch/58f9ca7de6be/tooling/go/bin/go",
+        "vet",
+        "./..."
+      ]
+    },
+    {
+      "name": "anti-stub",
+      "exit_code": 0,
+      "duration_seconds": 0.045,
+      "logs": [
+        {
+          "path": "anti-stub.stdout.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "anti-stub.stderr.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "passed": true,
+      "command": [
+        "/workspace/scratch/58f9ca7de6be/tooling/go/bin/go",
+        "run",
+        "./tools/checkstubs"
+      ]
+    },
+    {
+      "name": "conductor-reviews",
+      "exit_code": 0,
+      "duration_seconds": 0.123,
+      "logs": [
+        {
+          "path": "conductor-reviews.stdout.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "conductor-reviews.stderr.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "passed": true,
+      "command": [
+        "/workspace/scratch/58f9ca7de6be/tooling/go/bin/go",
+        "run",
+        "./tools/checkreviews"
+      ]
+    },
+    {
+      "name": "registries",
+      "exit_code": 0,
+      "duration_seconds": 0.151,
+      "logs": [
+        {
+          "path": "registries.stdout.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "registries.stderr.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "passed": true,
+      "command": [
+        "/workspace/scratch/58f9ca7de6be/tooling/go/bin/go",
+        "run",
+        "./tools/checkregistries"
+      ]
+    },
+    {
+      "name": "feature-matrix",
+      "exit_code": 0,
+      "duration_seconds": 0.133,
+      "logs": [
+        {
+          "path": "feature-matrix.stdout.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "feature-matrix.stderr.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "passed": true,
+      "command": [
+        "/workspace/scratch/58f9ca7de6be/tooling/go/bin/go",
+        "run",
+        "./tools/checkfeaturematrix"
+      ]
+    },
+    {
+      "name": "zenodo-api",
+      "exit_code": 0,
+      "duration_seconds": 0.54,
+      "logs": [
+        {
+          "path": "zenodo-api.stdout.log",
+          "bytes": 38,
+          "sha256": "f683865cf24284c59bcb3829f96169a1a11aa4f8b5781e6cfd87e10d0a878b29"
+        },
+        {
+          "path": "zenodo-api.stderr.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "passed": true,
+      "command": [
+        "/workspace/scratch/58f9ca7de6be/tooling/go/bin/go",
+        "run",
+        "./tools/checkzenodoapi"
+      ]
+    },
+    {
+      "name": "provider-release",
+      "exit_code": 1,
+      "duration_seconds": 0.091,
+      "logs": [
+        {
+          "path": "provider-release.stdout.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "provider-release.stderr.log",
+          "bytes": 120,
+          "sha256": "64ef157c4a38708da03e8e292b9414bfdae31040e1ee297a2a38fe7e226c9449"
+        }
+      ],
+      "passed": false,
+      "expected_limit": "Transfer claim remains stale until repaired live validation succeeds; do not waive or refresh without new receipt.",
+      "observed_output": "provider release contract: claim zenodo-sandbox-transfer has an invalid, stale, or future validation date\nexit status 1\n",
+      "command": [
+        "/workspace/scratch/58f9ca7de6be/tooling/go/bin/go",
+        "run",
+        "./tools/checkproviderrelease"
+      ]
+    },
+    {
+      "name": "release-contract",
+      "exit_code": 0,
+      "duration_seconds": 0.186,
+      "logs": [
+        {
+          "path": "release-contract.stdout.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "release-contract.stderr.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "passed": true,
+      "command": [
+        "/workspace/scratch/58f9ca7de6be/tooling/go/bin/go",
+        "run",
+        "./tools/checkreleasecontract"
+      ]
+    },
+    {
+      "name": "compatibility",
+      "exit_code": 0,
+      "duration_seconds": 0.872,
+      "logs": [
+        {
+          "path": "compatibility.stdout.log",
+          "bytes": 122,
+          "sha256": "1f8f02f9122341170bbfa6ee5ab87a64524053e39155b92d6c165d03c9e65891"
+        },
+        {
+          "path": "compatibility.stderr.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "passed": true,
+      "command": [
+        "/workspace/scratch/58f9ca7de6be/tooling/go/bin/go",
+        "test",
+        "-count=1",
+        "./internal/cli",
+        "./internal/mcpserver",
+        "-run",
+        "CompatibilityFixture|RootContractMatchesCompatibilityFixture"
+      ]
+    }
+  ],
+  "subsequentDocumentationOnlyChange": {
+    "scope": "retire stale credential and full live-dispatch guidance after publication/copy success",
+    "conductorReviewChecker": "passed, exit 0; source and manifest unchanged"
+  }
+}

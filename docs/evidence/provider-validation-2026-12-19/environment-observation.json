@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "repository": "edithatogo/osf-cli-go",
+  "observedDate": "2026-12-19",
+  "observationSource": "Authenticated GitHub settings UI, read by the coordinating agent",
+  "environments": [
+    {
+      "name": "provider-sandbox",
+      "url": "https://github.com/edithatogo/osf-cli-go/settings/environments/18149423402/edit",
+      "exists": true,
+      "waitTimerMinutes": 1,
+      "requiredReviewersEnabled": false,
+      "administratorBypassEnabled": true,
+      "deploymentBranchPolicy": "No restriction",
+      "environmentSecretsCount": 0,
+      "environmentVariablesCount": 0
+    },
+    {
+      "name": "provider-sandbox-publication",
+      "url": "https://github.com/edithatogo/osf-cli-go/settings/environments/18149435391/edit",
+      "exists": true,
+      "waitTimerMinutes": 5,
+      "requiredReviewersEnabled": false,
+      "administratorBypassEnabled": true,
+      "deploymentBranchPolicy": "No restriction",
+      "environmentSecretsCount": 0,
+      "environmentVariablesCount": 0
+    },
+    {
+      "name": "provider-production",
+      "url": "https://github.com/edithatogo/osf-cli-go/settings/environments/18149435753/edit",
+      "exists": true,
+      "waitTimerMinutes": 10,
+      "requiredReviewersEnabled": false,
+      "administratorBypassEnabled": true,
+      "deploymentBranchPolicy": "No restriction",
+      "environmentSecretsCount": 0,
+      "environmentVariablesCount": 0
+    }
+  ],
+  "repositoryActionsSecrets": {
+    "url": "https://github.com/edithatogo/osf-cli-go/settings/secrets/actions",
+    "count": 0
+  },
+  "interpretation": {
+    "timersMatchDocumentedPolicy": true,
+    "requiredReviewersAreNotMandatory": true,
+    "liveCredentialPrerequisiteSatisfied": false,
+    "missingCredentialNames": [
+      "ZENODO_SANDBOX_TOKEN",
+      "ZENODO_SANDBOX_PUBLICATION_TOKEN"
+    ],
+    "productionValidationRequiredForCurrentScope": false,
+    "administratorBypassScope": "Observed environment setting; separate from the repository branch ruleset. No claim that environment administrator bypass is disabled.",
+    "historicalReceipt": "docs/provider-environment-evidence.md remains the unmodified 2026-07-15 observation."
+  },
+  "changesMade": false,
+  "secretValuesRead": false,
+  "credentialsCreated": false,
+  "liveProviderCalls": false
+}

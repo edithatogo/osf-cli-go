@@ -40,4 +40,5 @@ lint:
 vuln:
 	govulncheck ./...
 
-check: fmt test race vet stubs reviews matrix zenodo-api provider-release coverage
+check:
+	go run ./tools/check

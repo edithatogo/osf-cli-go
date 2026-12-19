@@ -14,6 +14,7 @@ import (
 	"strings"
 	"time"
 
+	"github.com/edithatogo/osf-cli-go/internal/auth"
 	"github.com/edithatogo/osf-cli-go/internal/crossprovider"
 	"github.com/edithatogo/osf-cli-go/internal/repository"
 )
@@ -26,6 +27,7 @@ const (
 
 type evidence struct {
 	Level              string
+	Outcome            string
 	Date               string
 	SandboxHost        string
 	SourceIdentity     string
@@ -44,25 +46,37 @@ func main() {
 	live := flag.Bool("live", false, "run disposable cross-provider sandbox validation")
 	evidencePath := flag.String("evidence", defaultEvidencePath, "write sanitized Markdown evidence")
 	flag.Parse()
-	result, err := run(context.Background(), *live)
+	result, err := runAndWriteEvidence(context.Background(), *live, *evidencePath)
 	if err != nil {
-		fmt.Fprintln(os.Stderr, err)
-		os.Exit(1)
-	}
-	if err := os.WriteFile(*evidencePath, []byte(result.markdown()), 0o644); err != nil {
-		fmt.Fprintf(os.Stderr, "write cross-provider evidence: %v\n", err)
+		fmt.Fprintln(os.Stderr, auth.Redact(err.Error(), os.Getenv("ZENODO_TOKEN")))
 		os.Exit(1)
 	}
 	fmt.Printf("Cross-provider validation: %s (%s)\n", result.Level, *evidencePath)
 }
 
+func runAndWriteEvidence(ctx context.Context, live bool, path string) (evidence, error) {
+	result, runErr := run(ctx, live)
+	content := auth.Redact(result.markdown(), os.Getenv("ZENODO_TOKEN"))
+	if err := os.WriteFile(path, []byte(content), 0o644); err != nil {
+		return result, errors.Join(runErr, fmt.Errorf("write cross-provider evidence: %w", err))
+	}
+	return result, runErr
+}
+
 func run(ctx context.Context, live bool) (result evidence, runErr error) {
 	now := time.Now().UTC()
 	result = evidence{
-		Level: "integration-ready", Date: now.Format("2006-01-02"), SandboxHost: "sandbox.zenodo.org",
+		Level: "integration-ready", Outcome: "planned", Date: now.Format("2006-01-02"), SandboxHost: "sandbox.zenodo.org",
 		SourceIdentity: "osf:project:synthetic-sandbox-validation", ExecutionStatus: "planned",
 		CompensationStatus: "not-started", DeclaredScopes: "deposit:write",
 	}
+	defer func() {
+		if runErr != nil {
+			result.Level, result.Outcome = "not-validated", "failed"
+		} else if live {
+			result.Outcome = "passed"
+		}
+	}()
 	directory, err := os.MkdirTemp("", "osf-cli-go-cross-provider-validation-")
 	if err != nil {
 		return result, err
@@ -126,6 +140,8 @@ func run(ctx context.Context, live bool) (result evidence, runErr error) {
 	}
 	executed, err := crossprovider.Execute(ctx, report, checkpoint, crossprovider.LocalSource{Root: directory}, destination)
 	result.DestinationDraft = executed.Checkpoint.DestinationRef
+	result.ExecutionStatus = string(executed.Checkpoint.Status)
+	result.Published = executed.Partial.Published
 	if err != nil {
 		if result.DestinationDraft != "" {
 			cleanupCtx, cancel := context.WithTimeout(context.WithoutCancel(ctx), 30*time.Second)
@@ -139,8 +155,6 @@ func run(ctx context.Context, live bool) (result evidence, runErr error) {
 		}
 		return result, err
 	}
-	result.ExecutionStatus = string(executed.Checkpoint.Status)
-	result.Published = executed.Partial.Published
 	cleanupCtx, cancel := context.WithTimeout(context.WithoutCancel(ctx), 30*time.Second)
 	compensated, err := crossprovider.Compensate(cleanupCtx, executed.Checkpoint, destination)
 	cancel()
@@ -160,6 +174,7 @@ func (result evidence) markdown() string {
 	return fmt.Sprintf(`# Cross-provider sandbox validation evidence
 
 - Validation level: %s
+- Run outcome: %s
 - Date: %s
 - Sandbox host: %s
 - Source identity: %s
@@ -174,7 +189,9 @@ func (result evidence) markdown() string {
 
 The harness is restricted to Zenodo Sandbox, performs draft-only execution, and
 uses a destination type that does not implement the publication interface.
-`, result.Level, result.Date, result.SandboxHost, result.SourceIdentity, emptyAsNotCreated(result.DestinationDraft), result.IdempotencyKey,
+A failed run is not evidence of successful live validation, including when
+emergency cleanup succeeds.
+`, result.Level, result.Outcome, result.Date, result.SandboxHost, result.SourceIdentity, emptyAsNotCreated(result.DestinationDraft), result.IdempotencyKey,
 		result.FileBytes, result.FileSHA256, result.ExecutionStatus, result.Published, result.CompensationStatus, result.DraftDeleted, result.DeclaredScopes)
 }
 

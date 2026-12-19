@@ -1,0 +1,172 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-19T09:48:34Z",
+  "optInWorkflow": ".github/workflows/provider-validation.yml",
+  "claims": [
+    {
+      "id": "repository-provider-contract",
+      "provider": "cross-provider",
+      "capability": "repository.contract.v1",
+      "level": "offline-tested",
+      "validatedAt": "2026-12-19",
+      "evidence": [
+        {
+          "path": "docs/repository-provider-contract.md",
+          "sha256": "sha256:c3920b60c95518772bb3fd2111b2b17893feceb67565427be6fb600214e8c7d0"
+        },
+        {
+          "path": "docs/evidence/provider-validation-2026-12-19/offline-validation.json",
+          "sha256": "sha256:fd1945d2fc3cf9c5a1fb13d67329182882833971802b812e9457b578cf350d89"
+        }
+      ]
+    },
+    {
+      "id": "osf-compatibility",
+      "provider": "osf",
+      "capability": "cli.api.mcp.compatibility",
+      "level": "offline-tested",
+      "validatedAt": "2026-12-19",
+      "evidence": [
+        {
+          "path": "docs/compatibility-policy.md",
+          "sha256": "sha256:42fb35523f583f563c5ca56685303fb63dbebe6a038ca3eaf486537f1d2572c9"
+        },
+        {
+          "path": "docs/evidence/provider-validation-2026-12-19/offline-validation.json",
+          "sha256": "sha256:fd1945d2fc3cf9c5a1fb13d67329182882833971802b812e9457b578cf350d89"
+        }
+      ]
+    },
+    {
+      "id": "zenodo-api-contract",
+      "provider": "zenodo",
+      "capability": "rest.oai.contract",
+      "level": "offline-tested",
+      "validatedAt": "2026-12-19",
+      "evidence": [
+        {
+          "path": "docs/zenodo-api-source.json",
+          "sha256": "sha256:468eca003f23b5156be7e439e9b48f677c4315b91ee75d26b995819575ffaabf"
+        },
+        {
+          "path": "docs/evidence/provider-validation-2026-12-19/offline-validation.json",
+          "sha256": "sha256:fd1945d2fc3cf9c5a1fb13d67329182882833971802b812e9457b578cf350d89"
+        }
+      ]
+    },
+    {
+      "id": "provider-observability",
+      "provider": "cross-provider",
+      "capability": "operational.events.v1",
+      "level": "offline-tested",
+      "validatedAt": "2026-12-19",
+      "evidence": [
+        {
+          "path": "docs/observability.md",
+          "sha256": "sha256:6daff0663d845f610419386dc411d3a3fdc8e3eeb8e7aa7aa18cebaa7fa8c003"
+        },
+        {
+          "path": "docs/evidence/provider-validation-2026-12-19/offline-validation.json",
+          "sha256": "sha256:fd1945d2fc3cf9c5a1fb13d67329182882833971802b812e9457b578cf350d89"
+        }
+      ]
+    },
+    {
+      "id": "zenodo-sandbox-transfer",
+      "provider": "zenodo",
+      "capability": "draft.files.transfer",
+      "level": "sandbox-validated",
+      "validatedAt": "2026-07-15",
+      "resourceDisposition": "deleted",
+      "evidence": [
+        {
+          "path": "docs/zenodo-sandbox-validation-evidence.md",
+          "sha256": "sha256:60b3181b8fc09eaffea5135e27603e08d442cb3e686ed6251baa011674255082"
+        }
+      ]
+    },
+    {
+      "id": "zenodo-sandbox-publication",
+      "provider": "zenodo",
+      "capability": "deposit.publication.lifecycle",
+      "level": "sandbox-validated",
+      "validatedAt": "2026-12-19",
+      "resourceDisposition": "published-retained",
+      "resourceRecord": "https://sandbox.zenodo.org/records/667120",
+      "evidence": [
+        {
+          "path": "docs/evidence/provider-validation-2026-12-19/live-50471499136/zenodo-publication-evidence.md",
+          "sha256": "sha256:4aeb1253d9b1fcafde0506d56e481068a662945aec79f47b2db25b7bdfba9cc0"
+        },
+        {
+          "path": "docs/evidence/provider-validation-2026-12-19/live-50471499136/run-receipt.json",
+          "sha256": "sha256:cb0076339f4952f8fc04b85cfb88f93b16ee8f4527b2d570177d1a73b8e08af5"
+        }
+      ]
+    },
+    {
+      "id": "cross-provider-sandbox-copy",
+      "provider": "cross-provider",
+      "capability": "osf.zenodo.copy.saga",
+      "level": "sandbox-validated",
+      "validatedAt": "2026-12-19",
+      "resourceDisposition": "deleted",
+      "evidence": [
+        {
+          "path": "docs/evidence/provider-validation-2026-12-19/live-50471499136/cross-provider-evidence.md",
+          "sha256": "sha256:37105264003ac7a461997de3734dd4e1b9ba732622fecd0ec98af40f50eb22c0"
+        },
+        {
+          "path": "docs/evidence/provider-validation-2026-12-19/live-50471499136/run-receipt.json",
+          "sha256": "sha256:cb0076339f4952f8fc04b85cfb88f93b16ee8f4527b2d570177d1a73b8e08af5"
+        }
+      ]
+    },
+    {
+      "id": "multi-provider-release-governance",
+      "provider": "cross-provider",
+      "capability": "release.governance.v1",
+      "level": "offline-tested",
+      "validatedAt": "2026-12-19",
+      "evidence": [
+        {
+          "path": "docs/provider-release-operations.md",
+          "sha256": "sha256:5ae6391c0dd6b0a3b39d92d76ce5c528d1a2b6d446429efbeedc6c832b180bf8"
+        },
+        {
+          "path": "docs/adr-001-multi-provider-release-contract.md",
+          "sha256": "sha256:74e4fcacb374266881779895acb6c77b54c50ed52d3094d752e502f9d0487313"
+        },
+        {
+          "path": "docs/evidence/provider-validation-2026-12-19/environment-observation.json",
+          "sha256": "sha256:2cbf54be2bc3d1e0d029567edd6af62ca65a76e464193916f68457b371567721"
+        },
+        {
+          "path": "docs/evidence/provider-validation-2026-12-19/offline-validation.json",
+          "sha256": "sha256:fd1945d2fc3cf9c5a1fb13d67329182882833971802b812e9457b578cf350d89"
+        }
+      ]
+    },
+    {
+      "id": "registry-readonly-surface",
+      "provider": "zenodo",
+      "capability": "registry.readonly.surface",
+      "level": "offline-tested",
+      "validatedAt": "2026-12-19",
+      "evidence": [
+        {
+          "path": "server.json",
+          "sha256": "sha256:d343ec18e777c81f4abac43f2d8b722e0449116a4e0fc62fbd615237f1792852"
+        },
+        {
+          "path": "internal/mcpserver/testdata/compatibility/mcp-tools.json",
+          "sha256": "sha256:add329e4be13e58f2c14f84fb0fa8dbbc748fa051a4c2f7796d25d1d33d08f52"
+        },
+        {
+          "path": "docs/evidence/provider-validation-2026-12-19/offline-validation.json",
+          "sha256": "sha256:fd1945d2fc3cf9c5a1fb13d67329182882833971802b812e9457b578cf350d89"
+        }
+      ]
+    }
+  ]
+}

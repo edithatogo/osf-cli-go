@@ -9,63 +9,37 @@ on:
 
 permissions:
   contents: read
-  id-token: write
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   test:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      id-token: write # Codecov uses OIDC; other jobs keep their own permissions.
     steps:
-      - name: Harden the runner (Audit all outbound calls)
+      - name: Harden the runner (audit outbound calls)
         uses: step-security/harden-runner@1d88384fd173af6ecb012dfd0264a306b711241a # v2.22.4
         with:
           egress-policy: audit
-
-      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7
-      - uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+          submodules: false
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
           go-version-file: go.mod
-      - name: Check formatting
-        run: |
-          go fmt ./...
-          git diff --exit-code
-      - name: Test
-        run: go test ./...
-      - name: Race tests
-        run: go test -race ./...
-      - name: Fuzz URL resolution
-        run: go test ./internal/osfapi -run=FuzzResolveReference -fuzz=FuzzResolveReference -fuzztime=10s
-      - name: Fuzz Zenodo read boundaries
-        run: |
-          go test ./internal/zenodoapi -run=FuzzResolvePagination -fuzz=FuzzResolvePagination -fuzztime=3s
-          go test ./internal/zenodoapi -run=FuzzDecodeSearchPage -fuzz=FuzzDecodeSearchPage -fuzztime=3s
-          go test ./internal/zenodoapi -run=FuzzDecodeFiles -fuzz=FuzzDecodeFiles -fuzztime=3s
-          go test ./internal/zenodooai -run=FuzzDecodeEnvelope -fuzz=FuzzDecodeEnvelope -fuzztime=3s
-      - name: Vet
-        run: go vet ./...
-      - name: Anti-stub scan
-        run: go run ./tools/checkstubs
-      - name: Conductor review evidence
-        run: go run ./tools/checkreviews
-      - name: Registry submission contract
-        run: go run ./tools/checkregistries
-      - name: Feature matrix contract
-        run: go run ./tools/checkfeaturematrix
-      - name: Zenodo API capability contract
-        run: go run ./tools/checkzenodoapi
-      - name: Repository provider conformance
-        run: go test ./internal/repository/...
-      - name: Provider observability contract
-        run: go test ./internal/observability ./internal/osfapi ./internal/zenodoapi ./internal/zenodooai
-      - name: Multi-provider claim consistency
-        run: go run ./tools/checkproviderrelease
-      - name: Release readiness contract
-        run: go run ./tools/checkreleasecontract
-      - name: Compatibility contract
-        run: go test ./internal/cli ./internal/mcpserver -run 'CompatibilityFixture|RootContractMatchesCompatibilityFixture'
-      - name: Coverage
-        run: |
-          go test -count=1 ./... -coverprofile=coverage.out
-          go tool cover -func=coverage.out
+      - name: Run the portable core validation
+        run: go run ./tools/check
+      - name: Gate introduced privacy and secret findings
+        uses: edithatogo/repository-standards/.github/actions/privacy-secrets@985503bc8eae58e7d6ef36a6e5427d0077e0193c
+        with:
+          profile: repository
       - name: Coverage summary
         run: |
           echo "## Coverage" >> "$GITHUB_STEP_SUMMARY"
@@ -73,12 +47,12 @@ jobs:
           go tool cover -func=coverage.out >> "$GITHUB_STEP_SUMMARY"
           echo '```' >> "$GITHUB_STEP_SUMMARY"
       - name: Upload coverage profile
-        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: coverage.out
           path: coverage.out
       - name: Upload coverage to Codecov
-        uses: codecov/codecov-action@fb8b3582c8e4def4969c97caa2f19720cb33a72f # v7
+        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7
         with:
           files: coverage.out
           flags: go
@@ -90,26 +64,60 @@ jobs:
     name: codecov/patch
     needs: test
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     permissions:
       contents: read
       id-token: write
     steps:
-      - name: Harden the runner (Audit all outbound calls)
+      - name: Harden the runner (audit outbound calls)
         uses: step-security/harden-runner@1d88384fd173af6ecb012dfd0264a306b711241a # v2.22.4
         with:
           egress-policy: audit
-
-      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7
-      - uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
           go-version-file: go.mod
       - name: Generate coverage profile
         run: go test -count=1 ./... -coverprofile=coverage.out
       - name: Upload patch coverage to Codecov
-        uses: codecov/codecov-action@fb8b3582c8e4def4969c97caa2f19720cb33a72f # v7
+        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7
         with:
           files: coverage.out
           flags: go
           fail_ci_if_error: true
           use_oidc: true
           slug: edithatogo/osf-cli-go
+
+  mcp-container-build:
+    name: MCP container build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - name: Harden the runner (audit outbound calls)
+        uses: step-security/harden-runner@1d88384fd173af6ecb012dfd0264a306b711241a # v2.22.4
+        with:
+          egress-policy: audit
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - name: Build the pinned MCP container
+        run: docker build --file Dockerfile.mcp --tag osf-mcp:ci .
+      - name: Verify the packaged entrypoint and unprivileged user
+        run: |
+          python3 - <<'PY'
+          import json
+          import subprocess
+
+          image = json.loads(subprocess.check_output(
+              ["docker", "image", "inspect", "osf-mcp:ci"], text=True
+          ))[0]
+          config = image["Config"]
+          assert config["Entrypoint"] == ["/osf-mcp"], config["Entrypoint"]
+          assert config["User"] == "nonroot:nonroot", config["User"]
+          assert image["Os"] == "linux", image["Os"]
+          print("MCP container built with the expected entrypoint and unprivileged user")
+          PY
