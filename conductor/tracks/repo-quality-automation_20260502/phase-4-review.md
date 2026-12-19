@@ -7,7 +7,7 @@ Status: local verification passed; hosted checks and default-branch admission pe
 
 The repository already had five fuzz targets in ordinary CI. This extension
 keeps those targets, adds native JSON evidence preservation and resumption-token
-properties, and moves the mutation commands into one budgeted workflow. Ordinary
+properties, and moves the input fuzzing commands into one budgeted workflow. Ordinary
 tests continue to replay seed cases. Production code, provider calls, credentials
 and the module/toolchain manifests are unchanged.
 
@@ -26,7 +26,7 @@ that separate update.
 - `go test -race ./...`: passed with the race detector enabled.
 - `go vet ./...`: passed.
 - `go run ./tools/checkstubs`: passed.
-- All seven targets passed 15-second mutation campaigns with `GOMAXPROCS=2`,
+- All seven targets passed 15-second input fuzzing campaigns with `GOMAXPROCS=2`,
   `GOMEMLIMIT=768MiB`, `-parallel=2`, `-fuzzminimizetime=15s`, and `-timeout=2m`.
   The commands used `-run='^$'` and an exact `-fuzz='^<target>$'` selector.
 

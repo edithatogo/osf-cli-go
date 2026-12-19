@@ -1,0 +1,12 @@
+unleash:
+  workers: 2
+  test-cpu: 1
+  timeout-min: 5s
+  timeout-max: 20s
+  compile-allowance: 1m
+  test-memory-limit: 1G
+  fail-on: timed-out,errored,flaky
+  confirm-kills: 1
+  threshold:
+    efficacy: 100
+    mutant-coverage: 100

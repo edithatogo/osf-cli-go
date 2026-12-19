@@ -1,0 +1,745 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-19T08:24:55Z",
+  "repository": "edithatogo/osf-cli-go",
+  "sourceCommit": "81fcd309c89a9a8b9c61a18270b3f14ce6f1c0e4",
+  "sourceTree": "9736daacddcaf1a91aac804a0e5f31e7e4cf3e6c",
+  "sourceURL": "https://github.com/edithatogo/osf-cli-go/commit/81fcd309c89a9a8b9c61a18270b3f14ce6f1c0e4",
+  "status": "six-offline-claims-revalidated; sandbox and protected receiving acceptance remain blocked",
+  "toolchain": {
+    "download_url": "https://go.dev/dl/go1.27.5.linux-amd64.tar.gz",
+    "filename": "go1.27.5.linux-amd64.tar.gz",
+    "expected_sha256": "174b28eaedab04ef98bf14ee72d24122d14f66fcde618c76028b61d9f88fff91",
+    "observed_sha256": "174b28eaedab04ef98bf14ee72d24122d14f66fcde618c76028b61d9f88fff91",
+    "bytes": 70771336,
+    "version": "go version go1.27.5 linux/amd64",
+    "verified": true
+  },
+  "startedAt": "2026-12-19T08:23:33.326958+00:00",
+  "completedAt": "2026-12-19T08:24:21.698345+00:00",
+  "credentialEnvironment": "All OSF_, ZENODO_, CROSS_PROVIDER_ environment variables omitted; no values inspected or logged",
+  "liveProviderCalls": false,
+  "formattedGoFileCount": 121,
+  "gofmtUnformattedFiles": [],
+  "checks": [
+    {
+      "name": "unit",
+      "command": [
+        "go",
+        "test",
+        "-count=1",
+        "-json",
+        "./..."
+      ],
+      "startedAt": "2026-12-19T08:23:33.326974+00:00",
+      "completedAt": "2026-12-19T08:23:37.096774+00:00",
+      "elapsedSeconds": 3.77,
+      "exitCode": 0,
+      "logSHA256": "sha256:4b47a0cdedbcf3004136bd6247baa1170f923a073c55a399a7d1ccb36a13c511",
+      "logArchivePath": "offline-validation-20261219-final/unit.log",
+      "outcome": "passed"
+    },
+    {
+      "name": "race",
+      "command": [
+        "go",
+        "test",
+        "-race",
+        "-count=1",
+        "-json",
+        "./..."
+      ],
+      "startedAt": "2026-12-19T08:23:37.099571+00:00",
+      "completedAt": "2026-12-19T08:23:49.212436+00:00",
+      "elapsedSeconds": 12.113,
+      "exitCode": 0,
+      "logSHA256": "sha256:78a3b405ad291eebd851130380ee99df605f1dbc03cf2645e31d8c40895f0b8a",
+      "logArchivePath": "offline-validation-20261219-final/race.log",
+      "outcome": "passed"
+    },
+    {
+      "name": "vet",
+      "command": [
+        "go",
+        "vet",
+        "./..."
+      ],
+      "startedAt": "2026-12-19T08:23:49.219066+00:00",
+      "completedAt": "2026-12-19T08:23:49.440278+00:00",
+      "elapsedSeconds": 0.221,
+      "exitCode": 0,
+      "logSHA256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "logArchivePath": "offline-validation-20261219-final/vet.log",
+      "outcome": "passed"
+    },
+    {
+      "name": "stubs",
+      "command": [
+        "go",
+        "run",
+        "./tools/checkstubs"
+      ],
+      "startedAt": "2026-12-19T08:23:49.440664+00:00",
+      "completedAt": "2026-12-19T08:23:49.484024+00:00",
+      "elapsedSeconds": 0.043,
+      "exitCode": 0,
+      "logSHA256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "logArchivePath": "offline-validation-20261219-final/stubs.log",
+      "outcome": "passed"
+    },
+    {
+      "name": "reviews",
+      "command": [
+        "go",
+        "run",
+        "./tools/checkreviews"
+      ],
+      "startedAt": "2026-12-19T08:23:49.484370+00:00",
+      "completedAt": "2026-12-19T08:23:49.527141+00:00",
+      "elapsedSeconds": 0.043,
+      "exitCode": 0,
+      "logSHA256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "logArchivePath": "offline-validation-20261219-final/reviews.log",
+      "outcome": "passed"
+    },
+    {
+      "name": "registries",
+      "command": [
+        "go",
+        "run",
+        "./tools/checkregistries"
+      ],
+      "startedAt": "2026-12-19T08:23:49.527728+00:00",
+      "completedAt": "2026-12-19T08:23:49.573943+00:00",
+      "elapsedSeconds": 0.046,
+      "exitCode": 0,
+      "logSHA256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "logArchivePath": "offline-validation-20261219-final/registries.log",
+      "outcome": "passed"
+    },
+    {
+      "name": "feature-matrix",
+      "command": [
+        "go",
+        "run",
+        "./tools/checkfeaturematrix"
+      ],
+      "startedAt": "2026-12-19T08:23:49.574311+00:00",
+      "completedAt": "2026-12-19T08:23:49.617759+00:00",
+      "elapsedSeconds": 0.043,
+      "exitCode": 0,
+      "logSHA256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "logArchivePath": "offline-validation-20261219-final/feature-matrix.log",
+      "outcome": "passed"
+    },
+    {
+      "name": "zenodo-api",
+      "command": [
+        "go",
+        "run",
+        "./tools/checkzenodoapi"
+      ],
+      "startedAt": "2026-12-19T08:23:49.618073+00:00",
+      "completedAt": "2026-12-19T08:23:49.690252+00:00",
+      "elapsedSeconds": 0.072,
+      "exitCode": 0,
+      "logSHA256": "sha256:f683865cf24284c59bcb3829f96169a1a11aa4f8b5781e6cfd87e10d0a878b29",
+      "logArchivePath": "offline-validation-20261219-final/zenodo-api.log",
+      "outcome": "passed"
+    },
+    {
+      "name": "compatibility",
+      "command": [
+        "go",
+        "test",
+        "-count=1",
+        "./internal/cli",
+        "./internal/mcpserver",
+        "-run",
+        "CompatibilityFixture|RootContractMatchesCompatibilityFixture"
+      ],
+      "startedAt": "2026-12-19T08:23:49.690783+00:00",
+      "completedAt": "2026-12-19T08:23:50.094132+00:00",
+      "elapsedSeconds": 0.403,
+      "exitCode": 0,
+      "logSHA256": "sha256:b40f86ddb43c594784130530c79540574a0019080a06cad24856e7ad749f4dc8",
+      "logArchivePath": "offline-validation-20261219-final/compatibility.log",
+      "outcome": "passed"
+    },
+    {
+      "name": "release-contract",
+      "command": [
+        "go",
+        "run",
+        "./tools/checkreleasecontract"
+      ],
+      "startedAt": "2026-12-19T08:23:50.095040+00:00",
+      "completedAt": "2026-12-19T08:23:50.134560+00:00",
+      "elapsedSeconds": 0.04,
+      "exitCode": 0,
+      "logSHA256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "logArchivePath": "offline-validation-20261219-final/release-contract.log",
+      "outcome": "passed"
+    },
+    {
+      "name": "provider-contract",
+      "command": [
+        "go",
+        "run",
+        "./tools/checkproviderrelease"
+      ],
+      "startedAt": "2026-12-19T08:23:50.135109+00:00",
+      "completedAt": "2026-12-19T08:23:50.173610+00:00",
+      "elapsedSeconds": 0.039,
+      "exitCode": 1,
+      "logSHA256": "sha256:a6ca9e85e88e9de9a424b9a13c1b515079f3f4b501ce0f23b318969cbfc47340",
+      "logArchivePath": "offline-validation-20261219-final/provider-contract.log",
+      "outcome": "expected-existing-freshness-failure"
+    },
+    {
+      "name": "fuzz-osf",
+      "command": [
+        "go",
+        "test",
+        "./internal/osfapi",
+        "-run=FuzzResolveReference",
+        "-fuzz=FuzzResolveReference",
+        "-fuzztime=10s"
+      ],
+      "startedAt": "2026-12-19T08:23:50.174360+00:00",
+      "completedAt": "2026-12-19T08:24:00.783438+00:00",
+      "elapsedSeconds": 10.609,
+      "exitCode": 0,
+      "logSHA256": "sha256:063b8b42b225c07a343345598c6566404c2f82681315d88066806c7fb7e6f9b9",
+      "logArchivePath": "offline-validation-20261219-final/fuzz-osf.log",
+      "outcome": "passed"
+    },
+    {
+      "name": "fuzz-pagination",
+      "command": [
+        "go",
+        "test",
+        "./internal/zenodoapi",
+        "-run=FuzzResolvePagination",
+        "-fuzz=FuzzResolvePagination",
+        "-fuzztime=3s"
+      ],
+      "startedAt": "2026-12-19T08:24:00.786480+00:00",
+      "completedAt": "2026-12-19T08:24:05.252455+00:00",
+      "elapsedSeconds": 4.466,
+      "exitCode": 0,
+      "logSHA256": "sha256:b24fa631b528f831d2803323e9039f85b3468da7bb893990228b26862cb3ee1c",
+      "logArchivePath": "offline-validation-20261219-final/fuzz-pagination.log",
+      "outcome": "passed"
+    },
+    {
+      "name": "fuzz-search",
+      "command": [
+        "go",
+        "test",
+        "./internal/zenodoapi",
+        "-run=FuzzDecodeSearchPage",
+        "-fuzz=FuzzDecodeSearchPage",
+        "-fuzztime=3s"
+      ],
+      "startedAt": "2026-12-19T08:24:05.253889+00:00",
+      "completedAt": "2026-12-19T08:24:09.001998+00:00",
+      "elapsedSeconds": 3.748,
+      "exitCode": 0,
+      "logSHA256": "sha256:1c874c079910bd0984ec56928cf2d6473cb2831fedb94b1e5f91c762935fa74a",
+      "logArchivePath": "offline-validation-20261219-final/fuzz-search.log",
+      "outcome": "passed"
+    },
+    {
+      "name": "fuzz-files",
+      "command": [
+        "go",
+        "test",
+        "./internal/zenodoapi",
+        "-run=FuzzDecodeFiles",
+        "-fuzz=FuzzDecodeFiles",
+        "-fuzztime=3s"
+      ],
+      "startedAt": "2026-12-19T08:24:09.003163+00:00",
+      "completedAt": "2026-12-19T08:24:13.035129+00:00",
+      "elapsedSeconds": 4.032,
+      "exitCode": 0,
+      "logSHA256": "sha256:88e0d73c307b877a363a01715c7d0fe5c85b55e287984f5b6a40f8944915d514",
+      "logArchivePath": "offline-validation-20261219-final/fuzz-files.log",
+      "outcome": "passed"
+    },
+    {
+      "name": "fuzz-oai",
+      "command": [
+        "go",
+        "test",
+        "./internal/zenodooai",
+        "-run=FuzzDecodeEnvelope",
+        "-fuzz=FuzzDecodeEnvelope",
+        "-fuzztime=3s"
+      ],
+      "startedAt": "2026-12-19T08:24:13.036260+00:00",
+      "completedAt": "2026-12-19T08:24:17.397051+00:00",
+      "elapsedSeconds": 4.361,
+      "exitCode": 0,
+      "logSHA256": "sha256:81fc826ee111da707b9d616b7546ab38b7c49d410246543605e142cf2e0bf797",
+      "logArchivePath": "offline-validation-20261219-final/fuzz-oai.log",
+      "outcome": "passed"
+    },
+    {
+      "name": "coverage",
+      "command": [
+        "go",
+        "test",
+        "-count=1",
+        "./...",
+        "-coverprofile=$EVIDENCE_DIR/coverage.out"
+      ],
+      "startedAt": "2026-12-19T08:24:17.398075+00:00",
+      "completedAt": "2026-12-19T08:24:20.880645+00:00",
+      "elapsedSeconds": 3.483,
+      "exitCode": 0,
+      "logSHA256": "sha256:74bc5629cd94df7d95e678c8d0f28e494cff5443fdd929d20e6ef94f16b82d86",
+      "logArchivePath": "offline-validation-20261219-final/coverage.log",
+      "outcome": "passed"
+    },
+    {
+      "name": "coverage-summary",
+      "command": [
+        "go",
+        "tool",
+        "cover",
+        "-func=$EVIDENCE_DIR/coverage.out"
+      ],
+      "startedAt": "2026-12-19T08:24:20.881491+00:00",
+      "completedAt": "2026-12-19T08:24:21.015553+00:00",
+      "elapsedSeconds": 0.134,
+      "exitCode": 0,
+      "logSHA256": "sha256:eb5620bbb602e9f82feaa456e62908fc2d8a58b684449e2603b8ab386083743c",
+      "logArchivePath": "offline-validation-20261219-final/coverage-summary.log",
+      "outcome": "passed"
+    },
+    {
+      "name": "build",
+      "command": [
+        "go",
+        "build",
+        "./cmd/..."
+      ],
+      "startedAt": "2026-12-19T08:24:21.016040+00:00",
+      "completedAt": "2026-12-19T08:24:21.697904+00:00",
+      "elapsedSeconds": 0.682,
+      "exitCode": 0,
+      "logSHA256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "logArchivePath": "offline-validation-20261219-final/build.log",
+      "outcome": "passed"
+    }
+  ],
+  "testSummary": {
+    "unit": {
+      "passedTestEvents": 777,
+      "failedTestEvents": 0,
+      "skippedTestEvents": 0,
+      "packagesWithTests": 29,
+      "packages": {
+        "github.com/edithatogo/osf-cli-go/internal/auth": {
+          "passed": 30,
+          "failed": 0,
+          "skipped": 0
+        },
+        "github.com/edithatogo/osf-cli-go/cmd/osf-mcp": {
+          "passed": 3,
+          "failed": 0,
+          "skipped": 0
+        },
+        "github.com/edithatogo/osf-cli-go/internal/buildinfo": {
+          "passed": 5,
+          "failed": 0,
+          "skipped": 0
+        },
+        "github.com/edithatogo/osf-cli-go/internal/cli": {
+          "passed": 150,
+          "failed": 0,
+          "skipped": 0
+        },
+        "github.com/edithatogo/osf-cli-go/internal/crossprovider": {
+          "passed": 35,
+          "failed": 0,
+          "skipped": 0
+        },
+        "github.com/edithatogo/osf-cli-go/internal/download": {
+          "passed": 81,
+          "failed": 0,
+          "skipped": 0
+        },
+        "github.com/edithatogo/osf-cli-go/internal/mcpserver": {
+          "passed": 81,
+          "failed": 0,
+          "skipped": 0
+        },
+        "github.com/edithatogo/osf-cli-go/internal/observability": {
+          "passed": 12,
+          "failed": 0,
+          "skipped": 0
+        },
+        "github.com/edithatogo/osf-cli-go/internal/osfapi": {
+          "passed": 87,
+          "failed": 0,
+          "skipped": 0
+        },
+        "github.com/edithatogo/osf-cli-go/internal/output": {
+          "passed": 9,
+          "failed": 0,
+          "skipped": 0
+        },
+        "github.com/edithatogo/osf-cli-go/internal/repository": {
+          "passed": 34,
+          "failed": 0,
+          "skipped": 0
+        },
+        "github.com/edithatogo/osf-cli-go/internal/repository/conformancetest": {
+          "passed": 5,
+          "failed": 0,
+          "skipped": 0
+        },
+        "github.com/edithatogo/osf-cli-go/internal/zenodoapi": {
+          "passed": 43,
+          "failed": 0,
+          "skipped": 0
+        },
+        "github.com/edithatogo/osf-cli-go/internal/zenodoid": {
+          "passed": 1,
+          "failed": 0,
+          "skipped": 0
+        },
+        "github.com/edithatogo/osf-cli-go/internal/zenodooai": {
+          "passed": 28,
+          "failed": 0,
+          "skipped": 0
+        },
+        "github.com/edithatogo/osf-cli-go/internal/zenodopublish": {
+          "passed": 42,
+          "failed": 0,
+          "skipped": 0
+        },
+        "github.com/edithatogo/osf-cli-go/internal/zenodotransfer": {
+          "passed": 25,
+          "failed": 0,
+          "skipped": 0
+        },
+        "github.com/edithatogo/osf-cli-go/tools/checkapischema": {
+          "passed": 2,
+          "failed": 0,
+          "skipped": 0
+        },
+        "github.com/edithatogo/osf-cli-go/tools/checkfeaturematrix": {
+          "passed": 1,
+          "failed": 0,
+          "skipped": 0
+        },
+        "github.com/edithatogo/osf-cli-go/tools/checkmcpquality": {
+          "passed": 2,
+          "failed": 0,
+          "skipped": 0
+        },
+        "github.com/edithatogo/osf-cli-go/tools/checkproviderrelease": {
+          "passed": 13,
+          "failed": 0,
+          "skipped": 0
+        },
+        "github.com/edithatogo/osf-cli-go/tools/checkregistries": {
+          "passed": 3,
+          "failed": 0,
+          "skipped": 0
+        },
+        "github.com/edithatogo/osf-cli-go/tools/checkreviews": {
+          "passed": 1,
+          "failed": 0,
+          "skipped": 0
+        },
+        "github.com/edithatogo/osf-cli-go/tools/checkstubs": {
+          "passed": 13,
+          "failed": 0,
+          "skipped": 0
+        },
+        "github.com/edithatogo/osf-cli-go/tools/checkzenodoapi": {
+          "passed": 37,
+          "failed": 0,
+          "skipped": 0
+        },
+        "github.com/edithatogo/osf-cli-go/tools/crossprovidervalidation": {
+          "passed": 7,
+          "failed": 0,
+          "skipped": 0
+        },
+        "github.com/edithatogo/osf-cli-go/tools/livevalidation": {
+          "passed": 11,
+          "failed": 0,
+          "skipped": 0
+        },
+        "github.com/edithatogo/osf-cli-go/tools/zenodopublicationvalidation": {
+          "passed": 9,
+          "failed": 0,
+          "skipped": 0
+        },
+        "github.com/edithatogo/osf-cli-go/tools/zenodosandboxvalidation": {
+          "passed": 7,
+          "failed": 0,
+          "skipped": 0
+        }
+      }
+    },
+    "race": {
+      "passedTestEvents": 777,
+      "failedTestEvents": 0,
+      "skippedTestEvents": 0,
+      "packagesWithTests": 29,
+      "packages": {
+        "github.com/edithatogo/osf-cli-go/internal/auth": {
+          "passed": 30,
+          "failed": 0,
+          "skipped": 0
+        },
+        "github.com/edithatogo/osf-cli-go/cmd/osf-mcp": {
+          "passed": 3,
+          "failed": 0,
+          "skipped": 0
+        },
+        "github.com/edithatogo/osf-cli-go/internal/buildinfo": {
+          "passed": 5,
+          "failed": 0,
+          "skipped": 0
+        },
+        "github.com/edithatogo/osf-cli-go/internal/cli": {
+          "passed": 150,
+          "failed": 0,
+          "skipped": 0
+        },
+        "github.com/edithatogo/osf-cli-go/internal/crossprovider": {
+          "passed": 35,
+          "failed": 0,
+          "skipped": 0
+        },
+        "github.com/edithatogo/osf-cli-go/internal/download": {
+          "passed": 81,
+          "failed": 0,
+          "skipped": 0
+        },
+        "github.com/edithatogo/osf-cli-go/internal/mcpserver": {
+          "passed": 81,
+          "failed": 0,
+          "skipped": 0
+        },
+        "github.com/edithatogo/osf-cli-go/internal/observability": {
+          "passed": 12,
+          "failed": 0,
+          "skipped": 0
+        },
+        "github.com/edithatogo/osf-cli-go/internal/osfapi": {
+          "passed": 87,
+          "failed": 0,
+          "skipped": 0
+        },
+        "github.com/edithatogo/osf-cli-go/internal/output": {
+          "passed": 9,
+          "failed": 0,
+          "skipped": 0
+        },
+        "github.com/edithatogo/osf-cli-go/internal/repository": {
+          "passed": 34,
+          "failed": 0,
+          "skipped": 0
+        },
+        "github.com/edithatogo/osf-cli-go/internal/repository/conformancetest": {
+          "passed": 5,
+          "failed": 0,
+          "skipped": 0
+        },
+        "github.com/edithatogo/osf-cli-go/internal/zenodoapi": {
+          "passed": 43,
+          "failed": 0,
+          "skipped": 0
+        },
+        "github.com/edithatogo/osf-cli-go/internal/zenodoid": {
+          "passed": 1,
+          "failed": 0,
+          "skipped": 0
+        },
+        "github.com/edithatogo/osf-cli-go/internal/zenodooai": {
+          "passed": 28,
+          "failed": 0,
+          "skipped": 0
+        },
+        "github.com/edithatogo/osf-cli-go/internal/zenodopublish": {
+          "passed": 42,
+          "failed": 0,
+          "skipped": 0
+        },
+        "github.com/edithatogo/osf-cli-go/internal/zenodotransfer": {
+          "passed": 25,
+          "failed": 0,
+          "skipped": 0
+        },
+        "github.com/edithatogo/osf-cli-go/tools/checkapischema": {
+          "passed": 2,
+          "failed": 0,
+          "skipped": 0
+        },
+        "github.com/edithatogo/osf-cli-go/tools/checkfeaturematrix": {
+          "passed": 1,
+          "failed": 0,
+          "skipped": 0
+        },
+        "github.com/edithatogo/osf-cli-go/tools/checkmcpquality": {
+          "passed": 2,
+          "failed": 0,
+          "skipped": 0
+        },
+        "github.com/edithatogo/osf-cli-go/tools/checkproviderrelease": {
+          "passed": 13,
+          "failed": 0,
+          "skipped": 0
+        },
+        "github.com/edithatogo/osf-cli-go/tools/checkregistries": {
+          "passed": 3,
+          "failed": 0,
+          "skipped": 0
+        },
+        "github.com/edithatogo/osf-cli-go/tools/checkreviews": {
+          "passed": 1,
+          "failed": 0,
+          "skipped": 0
+        },
+        "github.com/edithatogo/osf-cli-go/tools/checkstubs": {
+          "passed": 13,
+          "failed": 0,
+          "skipped": 0
+        },
+        "github.com/edithatogo/osf-cli-go/tools/checkzenodoapi": {
+          "passed": 37,
+          "failed": 0,
+          "skipped": 0
+        },
+        "github.com/edithatogo/osf-cli-go/tools/crossprovidervalidation": {
+          "passed": 7,
+          "failed": 0,
+          "skipped": 0
+        },
+        "github.com/edithatogo/osf-cli-go/tools/livevalidation": {
+          "passed": 11,
+          "failed": 0,
+          "skipped": 0
+        },
+        "github.com/edithatogo/osf-cli-go/tools/zenodopublicationvalidation": {
+          "passed": 9,
+          "failed": 0,
+          "skipped": 0
+        },
+        "github.com/edithatogo/osf-cli-go/tools/zenodosandboxvalidation": {
+          "passed": 7,
+          "failed": 0,
+          "skipped": 0
+        }
+      }
+    }
+  },
+  "coverageSummary": "total:\t\t\t\t\t\t\t\t\t\t\t(statements)\t\t\t\t76.8%",
+  "workflowLint": {
+    "tool": "actionlint",
+    "version": "1.7.12",
+    "source": "https://github.com/rhysd/actionlint/releases/download/v1.7.12/actionlint_1.7.12_linux_amd64.tar.gz",
+    "verified_archive_sha256": "8aca8db96f1b94770f1b0d72b6dddcb1ebb8123cb3712530b08cc387b349a3d8",
+    "workflow": ".github/workflows/provider-validation.yml",
+    "workflow_sha256": "79b38dba0466220ff637d07132775b9ae86caf7c6ce513150e6a7d95f6661596",
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "claims": {
+    "repository-provider-contract": {
+      "checks": [
+        "unit",
+        "race"
+      ],
+      "packages": [
+        "internal/repository",
+        "internal/repository/conformancetest"
+      ],
+      "scope": "Provider-qualified identity, metadata, lifecycle and capability contracts with conformance fixtures."
+    },
+    "osf-compatibility": {
+      "checks": [
+        "unit",
+        "race",
+        "compatibility"
+      ],
+      "packages": [
+        "internal/cli",
+        "internal/mcpserver"
+      ],
+      "scope": "Frozen CLI root and MCP tool/input fixtures, compatibility and error/redaction tests."
+    },
+    "zenodo-api-contract": {
+      "checks": [
+        "unit",
+        "race",
+        "zenodo-api",
+        "fuzz-pagination",
+        "fuzz-search",
+        "fuzz-files",
+        "fuzz-oai"
+      ],
+      "packages": [
+        "internal/zenodoapi",
+        "internal/zenodooai"
+      ],
+      "scope": "Pinned offline API source contract, REST/OAI parsing, pagination and synthetic transport fixtures. No online provider drift scan."
+    },
+    "provider-observability": {
+      "checks": [
+        "unit",
+        "race"
+      ],
+      "packages": [
+        "internal/observability",
+        "internal/osfapi",
+        "internal/zenodoapi",
+        "internal/zenodooai"
+      ],
+      "scope": "Operational event envelopes, provider identity, bounded transports, redaction and error contracts."
+    },
+    "multi-provider-release-governance": {
+      "checks": [
+        "unit",
+        "race",
+        "release-contract",
+        "reviews",
+        "stubs"
+      ],
+      "packages": [
+        "tools/checkproviderrelease"
+      ],
+      "scope": "Validator failure/level/disposition/hash fixtures, release contract, manual workflow boundary and dated environment observation. Live execution remains blocked by missing credentials.",
+      "environmentEvidence": "docs/evidence/provider-validation-2026-12-19/environment-observation.json"
+    },
+    "registry-readonly-surface": {
+      "checks": [
+        "unit",
+        "race",
+        "registries",
+        "compatibility"
+      ],
+      "packages": [
+        "internal/mcpserver"
+      ],
+      "scope": "Packaged registry contract and executable MCP read-only tool inventory and compatibility fixture."
+    }
+  },
+  "limits": [
+    "The source provider check fails because the pre-renewal manifest is stale; no passing provider release gate is claimed.",
+    "No sandbox claim was revalidated, redated, downgraded, replaced, or reclassified.",
+    "No provider credential was available, created, copied into a log, or used.",
+    "Raw logs are retained in the accompanying private Library delivery evidence; this compact source receipt preserves their exact SHA-256 digests.",
+    "The documentation/manifest follow-up changes only evidence and plan/report documents; runtime validation provenance belongs to the source commit identified above."
+  ]
+}

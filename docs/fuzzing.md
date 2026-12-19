@@ -4,6 +4,10 @@ The seven Go fuzz targets exercise local URL, JSON, XML and token conversion.
 They never call OSF or Zenodo. Seed inputs are synthetic; private provider
 responses and credentials must not be added to the corpus.
 
+These campaigns mutate inputs. The separate [testing-quality gate](testing-quality.md)
+mutates source operators with Gremlins and measures whether tests detect those
+changes; fuzz execution counts are not source-mutation scores.
+
 Ordinary `go test ./...` replays seed inputs and any checked-in regressions.
 The separate **Bounded provider fuzzing** workflow mutates each target for
 30 seconds on relevant pull requests and 300 seconds on Tuesday/manual runs.
