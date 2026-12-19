@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-19T08:24:55Z",
+  "generatedAt": "2026-12-19T09:48:34Z",
   "optInWorkflow": ".github/workflows/provider-validation.yml",
   "claims": [
     {
@@ -90,13 +90,17 @@
       "provider": "zenodo",
       "capability": "deposit.publication.lifecycle",
       "level": "sandbox-validated",
-      "validatedAt": "2026-07-15",
+      "validatedAt": "2026-12-19",
       "resourceDisposition": "published-retained",
-      "resourceRecord": "https://sandbox.zenodo.org/records/565256",
+      "resourceRecord": "https://sandbox.zenodo.org/records/667120",
       "evidence": [
         {
-          "path": "docs/zenodo-publication-validation-evidence.md",
-          "sha256": "sha256:21340a7634a9bc3e04c651ae7b585a68a9885b1da1bc8c5652f5b94e6049988e"
+          "path": "docs/evidence/provider-validation-2026-12-19/live-50471499136/zenodo-publication-evidence.md",
+          "sha256": "sha256:4aeb1253d9b1fcafde0506d56e481068a662945aec79f47b2db25b7bdfba9cc0"
+        },
+        {
+          "path": "docs/evidence/provider-validation-2026-12-19/live-50471499136/run-receipt.json",
+          "sha256": "sha256:cb0076339f4952f8fc04b85cfb88f93b16ee8f4527b2d570177d1a73b8e08af5"
         }
       ]
     },
@@ -105,12 +109,16 @@
       "provider": "cross-provider",
       "capability": "osf.zenodo.copy.saga",
       "level": "sandbox-validated",
-      "validatedAt": "2026-07-15",
+      "validatedAt": "2026-12-19",
       "resourceDisposition": "deleted",
       "evidence": [
         {
-          "path": "docs/cross-provider-sandbox-validation-evidence.md",
-          "sha256": "sha256:1b7542e8dd903222aa030580a7bf7c5fb75586b9ba1c4344e0e97dd65b06c8f9"
+          "path": "docs/evidence/provider-validation-2026-12-19/live-50471499136/cross-provider-evidence.md",
+          "sha256": "sha256:37105264003ac7a461997de3734dd4e1b9ba732622fecd0ec98af40f50eb22c0"
+        },
+        {
+          "path": "docs/evidence/provider-validation-2026-12-19/live-50471499136/run-receipt.json",
+          "sha256": "sha256:cb0076339f4952f8fc04b85cfb88f93b16ee8f4527b2d570177d1a73b8e08af5"
         }
       ]
     },

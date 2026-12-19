@@ -20,7 +20,6 @@ import (
 	"strings"
 	"time"
 
-	"github.com/edithatogo/osf-cli-go/internal/auth"
 	"github.com/edithatogo/osf-cli-go/internal/download"
 	"github.com/edithatogo/osf-cli-go/internal/observability"
 )
@@ -104,6 +103,7 @@ func (err *APIError) Error() string {
 type Client struct {
 	baseURL          *url.URL
 	httpClient       *http.Client
+	downloadClient   *http.Client
 	token            string
 	emitter          observability.Emitter
 	maxResponseBytes int64
@@ -163,7 +163,7 @@ func New(baseURL, token string, options ...Option) (*Client, error) {
 	}
 	parsed, err := url.Parse(baseURL)
 	if err != nil {
-		return nil, fmt.Errorf("parse Zenodo base URL: %w", err)
+		return nil, fmt.Errorf("parse Zenodo base URL: %w", redactTransferError(err, token))
 	}
 	if (parsed.Scheme != "https" && parsed.Scheme != "http") || parsed.Host == "" || parsed.User != nil || parsed.RawQuery != "" || parsed.Fragment != "" {
 		return nil, errors.New("ZENODO_BASE_URL must be a plain HTTP(S) URL without credentials, query, or fragment")
@@ -184,6 +184,7 @@ func New(baseURL, token string, options ...Option) (*Client, error) {
 	if client.maxResponseBytes <= 0 || client.maxFileBytes <= 0 || client.maxFiles <= 0 || client.maxRetries < 0 || client.retryDelay < 0 {
 		return nil, errors.New("zenodo transfer response, file, and retry budgets must be positive and retries non-negative")
 	}
+	client.downloadClient = client.newDownloadClient(client.httpClient)
 	configuredHTTP := *client.httpClient
 	previousRedirect := configuredHTTP.CheckRedirect
 	configuredHTTP.CheckRedirect = func(request *http.Request, via []*http.Request) error {
@@ -460,7 +461,8 @@ func (client *Client) UploadFile(ctx context.Context, draft Draft, sourcePath, r
 
 // DownloadFile atomically downloads and verifies a sandbox file, retaining a
 // non-secret checkpoint after interruption or cancellation.
-func (client *Client) DownloadFile(ctx context.Context, remote RemoteFile, destination string, policy download.ConflictPolicy) (download.ResumeResult, error) {
+func (client *Client) DownloadFile(ctx context.Context, remote RemoteFile, destination string, policy download.ConflictPolicy) (result download.ResumeResult, resultErr error) {
+	defer func() { resultErr = redactTransferError(resultErr, client.token) }()
 	if remote.Size < 0 || strings.TrimSpace(remote.DownloadURL) == "" {
 		return download.ResumeResult{}, errors.New("zenodo remote file size and download URL are required")
 	}
@@ -484,7 +486,8 @@ func (client *Client) DownloadFile(ctx context.Context, remote RemoteFile, desti
 // the requested byte count and then requires the normal checkpointed transfer
 // to continue with a provider range response. It is intended for the opt-in
 // disposable sandbox validation harness.
-func (client *Client) ValidateResumableDownload(ctx context.Context, remote RemoteFile, destination string, interruptAfter int64) (download.ResumeResult, error) {
+func (client *Client) ValidateResumableDownload(ctx context.Context, remote RemoteFile, destination string, interruptAfter int64) (result download.ResumeResult, resultErr error) {
+	defer func() { resultErr = redactTransferError(resultErr, client.token) }()
 	if interruptAfter <= 0 || interruptAfter >= remote.Size {
 		return download.ResumeResult{}, errors.New("zenodo resume validation offset must be within the remote file")
 	}
@@ -510,7 +513,7 @@ func (client *Client) ValidateResumableDownload(ctx context.Context, remote Remo
 	if firstErr == nil || first.Completed || statErr != nil || partialInfo.Size() != interruptAfter {
 		return download.ResumeResult{}, fmt.Errorf("zenodo resume validation did not stop at %d bytes: result=%+v error=%v", interruptAfter, first, firstErr)
 	}
-	result, err := client.DownloadFile(ctx, remote, destination, download.ConflictOverwrite)
+	result, err = client.DownloadFile(ctx, remote, destination, download.ConflictOverwrite)
 	if err != nil {
 		return result, fmt.Errorf("resume Zenodo validation download: %w", err)
 	}
@@ -608,16 +611,19 @@ func (client *Client) putFile(ctx context.Context, endpoint *url.URL, source io.
 }
 
 func (client *Client) openDownload(ctx context.Context, endpoint *url.URL, offset int64) (io.ReadCloser, error) {
+	if !client.sameAPI(endpoint) || endpoint.User != nil || endpoint.RawQuery != "" || endpoint.Fragment != "" {
+		return nil, ErrCrossOrigin
+	}
 	for attempt := 0; ; attempt++ {
 		request, err := http.NewRequestWithContext(ctx, http.MethodGet, endpoint.String(), nil)
 		if err != nil {
-			return nil, err
+			return nil, redactTransferError(err, client.token)
 		}
 		request.Header.Set("Authorization", "Bearer "+client.token)
 		if offset > 0 {
 			request.Header.Set("Range", fmt.Sprintf("bytes=%d-", offset))
 		}
-		response, err := client.httpClient.Do(request)
+		response, err := client.downloadClient.Do(request)
 		if err != nil {
 			if attempt < client.maxRetries && ctx.Err() == nil {
 				if err := sleepContext(ctx, client.retryDelay); err != nil {
@@ -625,7 +631,7 @@ func (client *Client) openDownload(ctx context.Context, endpoint *url.URL, offse
 				}
 				continue
 			}
-			return nil, err
+			return nil, redactTransferError(err, client.token)
 		}
 		if retryableStatus(response.StatusCode) && attempt < client.maxRetries {
 			_, _ = io.Copy(io.Discard, io.LimitReader(response.Body, 4<<10))
@@ -671,7 +677,7 @@ func (client *Client) do(ctx context.Context, method string, endpoint *url.URL, 
 			if body != nil {
 				_ = body.Close()
 			}
-			return nil, retries, err
+			return nil, retries, redactTransferError(err, client.token)
 		}
 		request.Header.Set("Accept", "application/json")
 		request.Header.Set("Authorization", "Bearer "+client.token)
@@ -692,7 +698,7 @@ func (client *Client) do(ctx context.Context, method string, endpoint *url.URL, 
 				}
 				continue
 			}
-			return nil, retries, fmt.Errorf("zenodo sandbox request: %w", err)
+			return nil, retries, fmt.Errorf("zenodo sandbox request: %w", redactTransferError(err, client.token))
 		}
 		if response.StatusCode >= 300 && response.StatusCode < 400 {
 			location, locationErr := response.Location()
@@ -734,7 +740,7 @@ func (client *Client) responseError(request *http.Request, response *http.Respon
 	if message == "" {
 		message = strings.TrimSpace(string(body))
 	}
-	message = auth.Redact(message, client.token)
+	message = redactTransferText(message, client.token)
 	if len(message) > 1024 {
 		message = message[:1024] + "..."
 	}
@@ -752,7 +758,7 @@ func (client *Client) resolve(reference string) (*url.URL, error) {
 func (client *Client) approveLink(raw string) (*url.URL, error) {
 	parsed, err := url.Parse(strings.TrimSpace(raw))
 	if err != nil {
-		return nil, err
+		return nil, redactTransferError(err, client.token)
 	}
 	if !client.sameAPI(parsed) || parsed.User != nil || parsed.RawQuery != "" || parsed.Fragment != "" {
 		return nil, ErrCrossOrigin

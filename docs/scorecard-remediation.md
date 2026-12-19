@@ -135,19 +135,28 @@ the complete offline test/race/fuzz/vet/build suite passed. The compact
 binds results to that immutable source. Coverage was measured locally at 76.8%;
 this does not substitute for the required hosted Codecov context.
 
-Six offline claims have genuine fresh receipts. The three historical sandbox
-claims remain unchanged and stale. The unchanged provider checker now identifies
-`zenodo-sandbox-transfer` as stale after partial renewal; receiving acceptance
-still fails. A fresh authenticated settings observation confirmed that the
-existing provider environments and repository have no stored credentials. The
-owner's instruction covers the described synthetic sandbox validation, including
-the retained sandbox publication; credential entry is the remaining execution
-prerequisite.
+Six offline claims have genuine fresh receipts. The initial credential-absence
+observation is historical: authorised scoped credentials have since been saved
+in the two Sandbox environments. In
+[run 50471499136](https://github.com/edithatogo/osf-cli-go/actions/runs/50471499136)
+on source `4201abc`, publication and copy passed and their claims were renewed
+from the unchanged original artifacts. Publication retained record 667120 and
+discarded its version draft; copy deleted its unpublished draft.
+
+Transfer created and uploaded successfully, then failed at the initial download
+because the Sandbox API redirected to its separate CERN download host. Cleanup
+passed. Its historical claim remains unchanged and stale, so the provider
+checker still blocks receiving acceptance. A separately reviewed download-only
+redirect and signed-query redaction repair is documented in the
+[repair record](evidence/provider-validation-2026-12-19/download-redirect-repair.md).
+Only transfer needs another live run on repaired source. The first run's
+overall result remains failure; successful individual jobs are assessed
+separately.
 
 The [phase review](https://github.com/edithatogo/osf-cli-go/blob/renovate/github-actions/conductor/tracks/repo-quality-automation_20260502/provider-renewal-review-20261219.md)
 and [operator handoff](https://github.com/edithatogo/osf-cli-go/blob/renovate/github-actions/conductor/tracks/repo-quality-automation_20260502/provider-revalidation-handoff-20261219.md)
-record the completed source work and exact next steps. No numeric default-branch
-Scorecard improvement or completed live validation is claimed.
+record the completed source work and exact next steps. Numeric default-branch
+Scorecard improvement and complete receiving acceptance remain unmeasured.
 
 ### Initial and receiving observations
 
