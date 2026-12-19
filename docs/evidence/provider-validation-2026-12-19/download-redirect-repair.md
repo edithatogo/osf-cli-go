@@ -55,7 +55,15 @@ and anti-stub checks passed. Independent review found a mixed-case header
 deletion defect during development; its regression failed before the fix and
 passed afterward. The final review is clean.
 
-This source repair does not itself establish a fresh live transfer claim.
-Only transfer is to be revalidated on the repaired candidate. The already
-successful publication and copy receipts retain their actual tested-source
-identity, and publication is not replayed to change a source label.
+The repaired source `9d0d5e799d5d8d8d628641bd3eae2b2916cdee07` subsequently
+passed all five live transfer stages in
+[run 50473515171](https://github.com/edithatogo/osf-cli-go/actions/runs/50473515171):
+create, 1 MiB upload, verified download, resumed download and draft deletion.
+The [source-bound receipt](live-50473515171/run-receipt.json) preserves the
+original artifact hash and independent acceptance. The overall run still
+records failure from its then-stale offline report; the transfer job passed.
+
+Publication and copy retain their earlier successful tested-source identities.
+They were skipped in the transfer retry. The two temporary credentials were
+revoked and removed from GitHub after validation. The final manifest now passes
+the unchanged provider checker; protected receiving checks remain open.

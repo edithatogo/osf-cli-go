@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-19T09:48:34Z",
+  "generatedAt": "2026-12-19T10:03:47Z",
   "optInWorkflow": ".github/workflows/provider-validation.yml",
   "claims": [
     {
@@ -76,12 +76,20 @@
       "provider": "zenodo",
       "capability": "draft.files.transfer",
       "level": "sandbox-validated",
-      "validatedAt": "2026-07-15",
+      "validatedAt": "2026-12-19",
       "resourceDisposition": "deleted",
       "evidence": [
         {
-          "path": "docs/zenodo-sandbox-validation-evidence.md",
-          "sha256": "sha256:60b3181b8fc09eaffea5135e27603e08d442cb3e686ed6251baa011674255082"
+          "path": "docs/evidence/provider-validation-2026-12-19/live-50473515171/zenodo-transfer-evidence.md",
+          "sha256": "sha256:09b12fcf77db46f9a083d41914fc35fb2d6d74cb5fd60f349f4e0baf259887ff"
+        },
+        {
+          "path": "docs/evidence/provider-validation-2026-12-19/live-50473515171/run-receipt.json",
+          "sha256": "sha256:adf044013098652c444a4279f83bfc637038b2755b419f594f8a117546c6b613"
+        },
+        {
+          "path": "docs/evidence/provider-validation-2026-12-19/credential-disposition.json",
+          "sha256": "sha256:936534ef012d939212f5605d2f661ac4aed6c982f1396d8ffe088074b184316c"
         }
       ]
     },
@@ -101,6 +109,10 @@
         {
           "path": "docs/evidence/provider-validation-2026-12-19/live-50471499136/run-receipt.json",
           "sha256": "sha256:cb0076339f4952f8fc04b85cfb88f93b16ee8f4527b2d570177d1a73b8e08af5"
+        },
+        {
+          "path": "docs/evidence/provider-validation-2026-12-19/credential-disposition.json",
+          "sha256": "sha256:936534ef012d939212f5605d2f661ac4aed6c982f1396d8ffe088074b184316c"
         }
       ]
     },
@@ -119,6 +131,10 @@
         {
           "path": "docs/evidence/provider-validation-2026-12-19/live-50471499136/run-receipt.json",
           "sha256": "sha256:cb0076339f4952f8fc04b85cfb88f93b16ee8f4527b2d570177d1a73b8e08af5"
+        },
+        {
+          "path": "docs/evidence/provider-validation-2026-12-19/credential-disposition.json",
+          "sha256": "sha256:936534ef012d939212f5605d2f661ac4aed6c982f1396d8ffe088074b184316c"
         }
       ]
     },

@@ -135,23 +135,33 @@ the complete offline test/race/fuzz/vet/build suite passed. The compact
 binds results to that immutable source. Coverage was measured locally at 76.8%;
 this does not substitute for the required hosted Codecov context.
 
-Six offline claims have genuine fresh receipts. The initial credential-absence
-observation is historical: authorised scoped credentials have since been saved
-in the two Sandbox environments. In
+All nine claims now have genuine current receipts. The initial credential-absence
+observation is historical: authorised scoped credentials were supplied for the
+two Sandbox environments and revoked after validation. In
 [run 50471499136](https://github.com/edithatogo/osf-cli-go/actions/runs/50471499136)
 on source `4201abc`, publication and copy passed and their claims were renewed
 from the unchanged original artifacts. Publication retained record 667120 and
 discarded its version draft; copy deleted its unpublished draft.
 
-Transfer created and uploaded successfully, then failed at the initial download
-because the Sandbox API redirected to its separate CERN download host. Cleanup
-passed. Its historical claim remains unchanged and stale, so the provider
-checker still blocks receiving acceptance. A separately reviewed download-only
-redirect and signed-query redaction repair is documented in the
+The initial transfer created and uploaded successfully, then failed because the
+Sandbox API redirected its download to a separate CERN host. Cleanup passed.
+A separately reviewed download-only redirect and signed-query redaction repair
+is documented in the
 [repair record](evidence/provider-validation-2026-12-19/download-redirect-repair.md).
-Only transfer needs another live run on repaired source. The first run's
-overall result remains failure; successful individual jobs are assessed
-separately.
+On repaired source `9d0d5e799d5d8d8d628641bd3eae2b2916cdee07`,
+[run 50473515171](https://github.com/edithatogo/osf-cli-go/actions/runs/50473515171)
+passed creation, upload, verified download, resumed download and draft deletion.
+Its original artifact and source identity were independently reviewed before
+renewing the transfer claim. Publication and copy were skipped in this retry.
+Both live runs retain their overall failure from then-stale offline reports;
+the successful live jobs are assessed separately.
+
+The final manifest passes the unchanged provider checker and renders the
+[standard report](multi-provider-validation-report.md). Full local checks on
+the repaired source passed 802 test events, the race suite, vet and contracts,
+with 77.0% statement coverage. The two temporary tokens were revoked and their
+GitHub environment secrets removed; existing wait timers and protections were
+preserved. Protected receiving checks, including actual Codecov, remain open.
 
 The [phase review](https://github.com/edithatogo/osf-cli-go/blob/renovate/github-actions/conductor/tracks/repo-quality-automation_20260502/provider-renewal-review-20261219.md)
 and [operator handoff](https://github.com/edithatogo/osf-cli-go/blob/renovate/github-actions/conductor/tracks/repo-quality-automation_20260502/provider-revalidation-handoff-20261219.md)

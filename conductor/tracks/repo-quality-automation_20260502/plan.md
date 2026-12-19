@@ -50,14 +50,14 @@ below.
 
 - [x] Task: Preserve sanitized failure receipts for transfer, publication and copy, including partial publication and failed cleanup, and retain workflow artifacts without converting failures into passes (source `81fcd309`; independent source review clean).
 - [x] Task: Renew the six offline claim receipts with current source tests and a fresh observation of the provider environments; preserve all historical evidence and stale sandbox claim identities until revalidated (tests bound to `81fcd309`; dated receipt under `docs/evidence/provider-validation-2026-12-19/`).
-- [~] Task: Complete independent review and required local gates for the source and evidence changes; bind each receipt to the actual tested source. Source review, unit/race/fuzz/vet/build and offline contracts passed; the provider-evidence gate remains failed on stale sandbox claims.
+- [x] Task: Complete independent review and required local gates for the source and evidence changes; bind each receipt to the actual tested source. Source reviews and local checks passed; after the three genuine live renewals below, the unchanged provider-evidence checker passed and rendered its report.
 - [x] Task: Supply the two narrowly scoped Sandbox environment secrets through the owner-controlled credential flow, then run the existing three opt-in jobs on the receiving branch and inspect actual resource dispositions (completed in run 50471499136; publication/copy passed, failed transfer draft deleted).
-- [~] Task: Renew the three sandbox claims only from successful durable live receipts, pass all protected receiving checks, merge normally, and complete default-branch Scorecard remeasurement for central #59 (publication/copy renewed; transfer and receiving remain open below).
+- [~] Task: Renew the three sandbox claims only from successful durable live receipts, pass all protected receiving checks, merge normally, and complete default-branch Scorecard remeasurement for central #59 (all three renewed; protected receiving and Scorecard remain open below).
 
 The earlier offline-phase UI inspection found the existing 1/5/10-minute provider environment
 timers and no stored provider secrets at either environment or repository scope.
-The manifest freshness checks remain blocking until the required evidence is
-current; no credential or protection change is part of the offline renewal.
+The manifest freshness checks remained blocking at that phase; no credential
+or protection change was part of the offline renewal.
 
 ## Live Sandbox Receiving: 2026-12-19
 
@@ -68,8 +68,9 @@ secrets were saved; no value is stored in this repository.
 - [x] Task: Supply distinct transfer/copy and publication credentials and run the three opt-in jobs while preserving environment waits (run 50471499136, source 4201abc).
 - [x] Task: Preserve the successful publication and copy receipts, verify retained record 667120 and draft cleanup, and renew only those supported claims.
 - [x] Task: Repair transfer-only EOS download redirects and signed-query error redaction, preserving strict control/write origins; add and independently review focused regression tests (see `docs/evidence/provider-validation-2026-12-19/download-redirect-review.json`).
-- [~] Task: Revalidate transfer on repaired source, verify download/resume/checksum and cleanup, then renew its claim from the actual receipt.
-- [ ] Task: Pass the unchanged provider checker and all protected receiving checks, including actual Codecov, then receive PR #142 normally.
+- [x] Task: Revalidate transfer on repaired source, verify download/resume/checksum and cleanup, then renew its claim from the actual receipt (run 50473515171, source 9d0d5e7; all five transfer stages passed; independent receipt review clean).
+- [x] Task: Revoke the two temporary Sandbox tokens and remove their now-revoked environment secrets after successful validation; preserve environment protection settings (credential-disposition.json).
+- [~] Task: Pass the unchanged provider checker and all protected receiving checks, including actual Codecov, then receive PR #142 normally (local provider checker passed; protected receiving checks remain open).
 - [ ] Task: Record default-branch Scorecard evidence and reconcile central #59 and genuinely superseded dependency candidates.
 
 Publication and copy retain their actual tested-source identities; publication

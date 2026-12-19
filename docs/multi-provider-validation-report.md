@@ -1,35 +1,18 @@
 # Multi-provider validation report
 
-**Status: eight current claims; transfer revalidation and receiving acceptance remain open.**
+- Schema: 1
+- Generated: 2026-12-19T10:03:47Z
+- Opt-in workflow: `.github/workflows/provider-validation.yml`
+- Production-validated claims: 0
 
-The six offline claims retain their tested-source receipts. Publication and
-cross-provider copy were renewed from successful jobs in
-[run 50471499136](https://github.com/edithatogo/osf-cli-go/actions/runs/50471499136)
-at source 4201abcfd0c95749feddc24abea1d81767c9f474.
-
-| Claim | Result on 19 December 2026 | Resource disposition |
-| --- | --- | --- |
-| Zenodo Sandbox publication | Passed | [Record 667120](https://sandbox.zenodo.org/records/667120) retained; version draft 667121 discarded |
-| Cross-provider Sandbox copy | Passed | Draft 667114 compensated and deleted; never published |
-| Zenodo Sandbox transfer | Initial download failed after successful create/upload | Disposable draft deleted; July claim remains stale |
-
-The transfer client rejected the Sandbox API's redirect to its separate EOS
-download host. The failed receipt proves cleanup, not transfer completion.
-The original live workflow's offline report also failed on the then-stale
-manifest; the overall run is correctly recorded as failed. Production OSF was
-not requested. Protected receiving checks must pass after the source repair,
-successful transfer revalidation and final evidence update.
-
-See the [source-bound run receipt](evidence/provider-validation-2026-12-19/live-50471499136/run-receipt.json)
-for job identities, immutable artifact hashes, actual resource dispositions and
-the inspected public publication. Original Markdown receipts are unchanged.
-The generic redactor obscures the publication receipt's original-cleanup
-label; published state, completed audits and the public record establish
-retention. Its final published test DOI is 10.5072/zenodo.667120; the different
-reserved DOI is recorded separately exactly as returned by Sandbox.
-
-The [pre-live manifest](evidence/provider-validation-2026-12-19/live-50471499136/before-live-manifest.json)
-and [pre-live report](evidence/provider-validation-2026-12-19/live-50471499136/before-live-report.md)
-preserve the earlier partial renewal. July receipts remain unchanged. This
-status report is not a successful provider-checker output. The 30-day manifest
-and 90-day claim freshness rules remain unchanged.
+| Provider | Capability | Level | Validated | Resource disposition | Evidence |
+|---|---|---|---|---|---|
+| cross-provider | repository.contract.v1 | offline-tested | 2026-12-19 | not-applicable | `docs/repository-provider-contract.md` (sha256:c3920b60c955); `docs/evidence/provider-validation-2026-12-19/offline-validation.json` (sha256:fd1945d2fc3c) |
+| osf | cli.api.mcp.compatibility | offline-tested | 2026-12-19 | not-applicable | `docs/compatibility-policy.md` (sha256:42fb35523f58); `docs/evidence/provider-validation-2026-12-19/offline-validation.json` (sha256:fd1945d2fc3c) |
+| zenodo | rest.oai.contract | offline-tested | 2026-12-19 | not-applicable | `docs/zenodo-api-source.json` (sha256:468eca003f23); `docs/evidence/provider-validation-2026-12-19/offline-validation.json` (sha256:fd1945d2fc3c) |
+| cross-provider | operational.events.v1 | offline-tested | 2026-12-19 | not-applicable | `docs/observability.md` (sha256:6daff0663d84); `docs/evidence/provider-validation-2026-12-19/offline-validation.json` (sha256:fd1945d2fc3c) |
+| zenodo | draft.files.transfer | sandbox-validated | 2026-12-19 | deleted | `docs/evidence/provider-validation-2026-12-19/live-50473515171/zenodo-transfer-evidence.md` (sha256:09b12fcf77db); `docs/evidence/provider-validation-2026-12-19/live-50473515171/run-receipt.json` (sha256:adf044013098); `docs/evidence/provider-validation-2026-12-19/credential-disposition.json` (sha256:936534ef012d) |
+| zenodo | deposit.publication.lifecycle | sandbox-validated | 2026-12-19 | published-retained (https://sandbox.zenodo.org/records/667120) | `docs/evidence/provider-validation-2026-12-19/live-50471499136/zenodo-publication-evidence.md` (sha256:4aeb1253d9b1); `docs/evidence/provider-validation-2026-12-19/live-50471499136/run-receipt.json` (sha256:cb0076339f49); `docs/evidence/provider-validation-2026-12-19/credential-disposition.json` (sha256:936534ef012d) |
+| cross-provider | osf.zenodo.copy.saga | sandbox-validated | 2026-12-19 | deleted | `docs/evidence/provider-validation-2026-12-19/live-50471499136/cross-provider-evidence.md` (sha256:37105264003a); `docs/evidence/provider-validation-2026-12-19/live-50471499136/run-receipt.json` (sha256:cb0076339f49); `docs/evidence/provider-validation-2026-12-19/credential-disposition.json` (sha256:936534ef012d) |
+| cross-provider | release.governance.v1 | offline-tested | 2026-12-19 | not-applicable | `docs/provider-release-operations.md` (sha256:5ae6391c0dd6); `docs/adr-001-multi-provider-release-contract.md` (sha256:74e4fcacb374); `docs/evidence/provider-validation-2026-12-19/environment-observation.json` (sha256:2cbf54be2bc3); `docs/evidence/provider-validation-2026-12-19/offline-validation.json` (sha256:fd1945d2fc3c) |
+| zenodo | registry.readonly.surface | offline-tested | 2026-12-19 | not-applicable | `server.json` (sha256:d343ec18e777); `internal/mcpserver/testdata/compatibility/mcp-tools.json` (sha256:add329e4be13); `docs/evidence/provider-validation-2026-12-19/offline-validation.json` (sha256:fd1945d2fc3c) |
