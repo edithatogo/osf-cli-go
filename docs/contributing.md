@@ -1,6 +1,6 @@
 # Developer Guide
 
-This document extends the repository-level [contributing guide](https://github.com/edithatogo/osf-cli-go/blob/main/CONTRIBUTING.md) with implementation conventions for CLI, API, and documentation work.
+This document extends the repository-level [contributing guide](https://github.com/edithatogo/osf-cli-go/blob/master/CONTRIBUTING.md) and [canonical agent guidance](https://github.com/edithatogo/osf-cli-go/blob/master/AGENTS.md) with implementation conventions for CLI, API, and documentation work.
 
 ## Local Setup
 
@@ -8,33 +8,28 @@ This document extends the repository-level [contributing guide](https://github.c
 go mod tidy
 ```
 
-On Windows, prefer the project script because it sets repo-local Go caches:
+On Windows, the PowerShell wrapper runs the same portable core command and
+propagates a failed native command as an error:
 
 ```powershell
 .\scripts\check.ps1
 ```
 
-If `gcc` is unavailable locally, `.\scripts\check.ps1 -AllowRaceSkip` skips the local race test. GitHub Actions remains the strict race-test gate.
+If `gcc` is unavailable locally, `.\scripts\check.ps1 -AllowRaceSkip` explicitly
+excludes the local race test. That result is incomplete validation; CI refuses
+the exclusion and remains the strict race-test gate.
 
 ## Normal Validation
 
-```powershell
-$env:GOTELEMETRY='off'
-$env:GOCACHE=(Join-Path (Get-Location) '.gocache')
-$env:GOMODCACHE=(Join-Path (Get-Location) '.gomodcache')
-go fmt ./...
-go test ./...
-go vet ./...
-go run ./tools/checkstubs
-go run ./tools/checkreviews
+```sh
+go run ./tools/check
 ```
 
-Run coverage when closing a test or coverage track:
-
-```powershell
-go test ./... "-coverprofile=coverage.out"
-go tool cover "-func=coverage.out"
-```
+This checks formatting without changing files and includes unit/race tests, vet,
+repository contracts, bounded fuzzing, compatibility and fresh coverage. Use
+`gofmt` explicitly to correct formatting. The existing Go cache configuration is
+preserved. Independent hosted lint, vulnerability, documentation and Codecov
+checks remain required for receiving. See [repository maintenance](repository-maintenance.md).
 
 ## Implementation Rules
 

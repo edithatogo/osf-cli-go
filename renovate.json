@@ -1,7 +1,7 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": [
-    "config:recommended"
+    "github>edithatogo/renovate-config"
   ],
   "labels": [
     "dependencies"
@@ -40,6 +40,18 @@
         "indirect"
       ],
       "groupName": "go-indirect-dependencies"
+    },
+    {
+      "description": "Keep the Go language minimum a deliberate compatibility decision; preferred toolchain updates remain enabled",
+      "matchManagers": ["gomod"],
+      "matchDepTypes": ["golang"],
+      "enabled": false
+    },
+    {
+      "description": "Preserve manual receiving of dependency updates, including central digest/pin/patch rules",
+      "matchManagers": ["gomod", "github-actions", "dockerfile"],
+      "automerge": false,
+      "platformAutomerge": false
     }
   ],
   "rangeStrategy": "bump"
