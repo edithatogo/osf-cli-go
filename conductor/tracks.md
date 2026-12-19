@@ -5,6 +5,8 @@ The per-track `plan.md` files are the source of truth for completion state.
 
 ---
 
+- [~] [consumer-consolidation](tracks/consumer-consolidation_20261129/spec.md) — Reconcile current Go/Python MCP capability and consumer contracts; require complete CLI access for every owned GUI action before any retirement or repin.
+
 - [x] [auth-public-access](tracks/auth-public-access_20260502/spec.md) — Token handling, public unauthenticated behavior, redaction, and `auth whoami`.
 - [x] [readonly-commands](tracks/readonly-commands_20260502/spec.md) — Project/component/file read-only commands.
 - [x] [download-safety](tracks/download-safety_20260502/spec.md) — Safe streaming downloads, conflict policies, manifests, and path protection.
