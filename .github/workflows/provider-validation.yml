@@ -63,9 +63,11 @@ jobs:
           ZENODO_TOKEN: ${{ secrets.ZENODO_SANDBOX_TOKEN }}
         run: go run ./tools/zenodosandboxvalidation -live -evidence zenodo-transfer-evidence.md
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        if: always()
         with:
-          name: zenodo-transfer-evidence
+          name: zenodo-transfer-evidence-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
           path: zenodo-transfer-evidence.md
+          if-no-files-found: error
 
   zenodo-publication:
     if: inputs.zenodo_publication
@@ -83,9 +85,11 @@ jobs:
           ZENODO_TOKEN: ${{ secrets.ZENODO_SANDBOX_PUBLICATION_TOKEN }}
         run: go run ./tools/zenodopublicationvalidation -live -evidence zenodo-publication-evidence.md
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        if: always()
         with:
-          name: zenodo-publication-evidence
+          name: zenodo-publication-evidence-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
           path: zenodo-publication-evidence.md
+          if-no-files-found: error
 
   cross-provider-copy:
     if: inputs.cross_provider_copy
@@ -103,9 +107,11 @@ jobs:
           ZENODO_TOKEN: ${{ secrets.ZENODO_SANDBOX_TOKEN }}
         run: go run ./tools/crossprovidervalidation -live -evidence cross-provider-evidence.md
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        if: always()
         with:
-          name: cross-provider-evidence
+          name: cross-provider-evidence-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
           path: cross-provider-evidence.md
+          if-no-files-found: error
 
   osf-production:
     if: inputs.osf_production
