@@ -31,7 +31,7 @@ These observations describe the pre-disconnection working files, not a completed
 
 ## Anti-stub evidence
 
-- Current recovered-tree `go run ./tools/checkstubs`: not yet run; mandatory hosted `test` remains the admission gate.
+- `go run ./tools/checkstubs`: passed inside mandatory hosted `test` on qualified head `f20ed8ed`; the earlier pre-disconnection results remain historical.
 - Production code changes in this phase: none.
 - The source mutation engine is the pinned upstream executable, not a placeholder or custom mutation simulator.
 - Historical phase-4 results remain historical and do not satisfy current-tree acceptance.
@@ -39,10 +39,10 @@ These observations describe the pre-disconnection working files, not a completed
 ## Review and receiving checklist
 
 - [x] Independently review the recovered exact file contents and apply safe fixes; preserve the portable core, five short fuzz checks and existing standards controls during integration.
-- [ ] Run the required current-head tests, race/vet/contracts, anti-stub, workflow lint and source mutation gate through protected CI.
-- [ ] Inspect the retained nonempty source-mutation report and seven current fuzz campaign results.
-- [ ] Verify the current privacy/secret-scanning gate, with separate full-audit evidence where claimed.
-- [ ] Confirm strict documentation and dependency/vulnerability checks, then reconcile #131 only after genuine acceptance.
+- [x] Run the required current-head tests, race/vet/contracts, anti-stub, workflow lint and source mutation gate through protected CI (50482876651 and the accompanying protected checks).
+- [x] Inspect the retained nonempty source-mutation report and seven current fuzz campaign results; independently verify the downloaded mutation ZIP and exact source tree.
+- [x] Verify the required introduced-change privacy gate: zero secrets, zero blocking PII findings, six advisories, 19/19 selected files scanned. This record makes no full-audit clearance claim.
+- [x] Confirm strict documentation and dependency/vulnerability checks and receive the testing source normally. The separate historical privacy audit is reconciled through central #611 and the final receiving record in #131.
 
 The optional `conductor-review` skill was not found in the available skill catalog
 or local skill files. Review must follow the repository's review-fix-rerun protocol
@@ -50,6 +50,14 @@ and the independent source review, without claiming an unavailable command ran.
 
 ## Status
 
-- Completion claim: withheld pending recovered-tree anti-stub and all protected hosted checks; source implementation is prepared.
-- Residual risks: recovered bytes have not yet been re-executed; local memory/resource failures require genuine hosted results; mutation coverage is intentionally one shared parser, not the whole repository.
-- Next phase: receive through the existing #155 branch and protected contexts; retain failures and fresh artifacts with their exact source identities.
+- Completion claim: offline-tested and received through PR #155 as `510134cb9367da6e993a6e2e076af11dab719643`; protected hosted checks accepted exact candidate `f20ed8ed7449e42f6d1901adf3723c9c0d68a541`.
+- Residual limits: mutation coverage is intentionally one shared parser; fuzzing is bounded; the separate full-history privacy audit and real release acceptance retain their own evidence requirements. Earlier local memory failures remain recorded.
+- Next phase: complete the separate shared privacy reception and container/release work, retaining source-specific evidence.
+
+## Protected receiving evidence
+
+[CI 50482876651](https://github.com/edithatogo/osf-cli-go/actions/runs/50482876651) and all nine protected contexts passed on `f20ed8ed`. The independent Codecov app passed separately. The tested checkout `b886de4ece00fc14863c3b2ac6f446c4419f517c` and receiving commit have the same tree `be1b40e01757853794eccc5008a89508a2167db7`.
+
+Mutation artifact `17307906985` was downloaded and verified against SHA-256 `c21123302c898a0cbd9873fbd40665ced17309cab37c2dd2a2b59bce8d472d43`. It contains `environment.txt`, `mutation.json` and `mutation.log`, with Go 1.27.5 and Gremlins 0.9.2. All 31 actual mutants were killed; the baseline was verified; all timeout/error/flaky/skipped/uncovered/survivor counters were zero. Both metrics were 100%.
+
+[All seven fuzz jobs](https://github.com/edithatogo/osf-cli-go/actions/runs/50482876653) replayed their seeds and passed their 30-second campaigns with two workers, retaining seven source-bound artifacts. They reported 4,853,653 executions in total. The hosted ShellCheck SC2129 failure in the coverage-summary writer was repaired by grouping the same writes; actionlint with ShellCheck and the subsequent hosted lint passed. No threshold or detector rule was weakened.

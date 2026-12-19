@@ -95,7 +95,8 @@
 
 ## Tooling
 
-- PR CI builds the digest-pinned MCP container and checks its packaged entrypoint and non-root user. The build job has read-only repository permissions, uses no registry login, and does not publish an image.
+- PR CI builds the digest-pinned MCP container, resolves its immutable local image ID, and exercises both supported stdio profiles through the existing Go MCP SDK `CommandTransport`. `tools/checkmcpcontainer` enforces nonroot, read-only, network-disabled and resource-bounded execution against the frozen tool fixture and local provider descriptors. The read-only job does not publish an image, and its result is required by the existing `test` context.
+- Container publication has one tag/manual owner, `release-security.yml`, with reusable-only MCP registration. The standard-library Python identity preflight checks the selected tag and descriptor before registry writes. Pinned Syft, the shared Grype action, Docker Buildx and Cosign retain inventory, immutable digest, signature and promotion evidence; advisory PR scans remain distinct from critical release enforcement.
 
 - Format: `go fmt ./...`
 - Test: `go test ./...`

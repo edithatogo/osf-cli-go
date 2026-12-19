@@ -1,0 +1,21 @@
+name: Install verified MCP publisher
+description: Install the qualified Linux amd64 MCP registry publisher after checking its archive digest.
+runs:
+  using: composite
+  steps:
+    - name: Install verified mcp-publisher
+      shell: bash
+      env:
+        MCP_PUBLISHER_VERSION: v1.8.37
+        MCP_PUBLISHER_SHA256: b02fb3df0a3ae35a1ebcf66cf64f367890360ac7a143c8a2a597f541586be4e4
+      run: |
+        set -euo pipefail
+        install_dir="$(mktemp -d "$RUNNER_TEMP/mcp-publisher.XXXXXX")"
+        archive="$install_dir/mcp-publisher.tar.gz"
+        curl --proto '=https' --tlsv1.2 --fail --show-error --silent --location --retry 3 \
+          "https://github.com/modelcontextprotocol/registry/releases/download/${MCP_PUBLISHER_VERSION}/mcp-publisher_linux_amd64.tar.gz" \
+          --output "$archive"
+        printf '%s  %s\n' "$MCP_PUBLISHER_SHA256" "$archive" | sha256sum --check --strict
+        tar --extract --gzip --file "$archive" --directory "$install_dir" --no-same-owner mcp-publisher
+        chmod 0755 "$install_dir/mcp-publisher"
+        printf '%s\n' "$install_dir" >> "$GITHUB_PATH"
