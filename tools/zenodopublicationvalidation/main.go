@@ -15,6 +15,7 @@ import (
 	"strings"
 	"time"
 
+	"github.com/edithatogo/osf-cli-go/internal/auth"
 	"github.com/edithatogo/osf-cli-go/internal/download"
 	"github.com/edithatogo/osf-cli-go/internal/zenodopublish"
 	"github.com/edithatogo/osf-cli-go/internal/zenodotransfer"
@@ -28,8 +29,10 @@ const (
 
 type evidence struct {
 	ValidationLevel  string
+	Outcome          string
 	Date             string
 	SandboxHost      string
+	PublicationState string
 	RecordID         string
 	VersionDraftID   string
 	ReservedDOI      string
@@ -46,21 +49,33 @@ func main() {
 	evidencePath := flag.String("evidence", defaultEvidencePath, "write redacted Markdown evidence")
 	flag.Parse()
 
-	result, err := run(context.Background(), *live)
+	result, err := runAndWriteEvidence(context.Background(), *live, *evidencePath)
 	if err != nil {
-		fmt.Fprintln(os.Stderr, err)
-		os.Exit(1)
-	}
-	if err := os.WriteFile(*evidencePath, []byte(result.markdown()), 0o644); err != nil {
-		fmt.Fprintf(os.Stderr, "write Zenodo publication evidence: %v\n", err)
+		fmt.Fprintln(os.Stderr, auth.Redact(err.Error(), os.Getenv("ZENODO_TOKEN")))
 		os.Exit(1)
 	}
 	fmt.Printf("Zenodo publication validation: %s (%s)\n", result.ValidationLevel, *evidencePath)
 }
 
+func runAndWriteEvidence(ctx context.Context, live bool, path string) (evidence, error) {
+	result, runErr := run(ctx, live)
+	content := auth.Redact(result.markdown(), os.Getenv("ZENODO_TOKEN"))
+	if err := os.WriteFile(path, []byte(content), 0o644); err != nil {
+		return result, errors.Join(runErr, fmt.Errorf("write Zenodo publication evidence: %w", err))
+	}
+	return result, runErr
+}
+
 func run(ctx context.Context, live bool) (result evidence, runErr error) {
-	now := time.Now()
-	result = evidence{ValidationLevel: "integration-ready", Date: now.Format("2006-01-02"), SandboxHost: "sandbox.zenodo.org", DraftCleanup: "not-created"}
+	now := time.Now().UTC()
+	result = evidence{ValidationLevel: "integration-ready", Outcome: "planned", Date: now.Format("2006-01-02"), SandboxHost: "sandbox.zenodo.org", PublicationState: "not-attempted", DraftCleanup: "not-created"}
+	defer func() {
+		if runErr != nil {
+			result.ValidationLevel, result.Outcome = "not-validated", "failed"
+		} else if live {
+			result.Outcome = "passed"
+		}
+	}()
 	metadata := validationMetadata(now)
 	preview, err := zenodopublish.BuildPlan(zenodopublish.Request{
 		RecordID: "offline-draft", State: zenodopublish.StateDraft, Action: zenodopublish.ActionPublish,
@@ -92,6 +107,11 @@ func run(ctx context.Context, live bool) (result evidence, runErr error) {
 		return result, err
 	}
 	var audits []zenodopublish.AuditEvent
+	defer func() {
+		for _, audit := range audits {
+			result.AuditOutcomes = append(result.AuditOutcomes, string(audit.Action)+":"+audit.Outcome)
+		}
+	}()
 	publication, err := zenodopublish.New(baseURL, token, []zenodopublish.Scope{zenodopublish.ScopeDepositWrite, zenodopublish.ScopeDepositActions}, zenodopublish.WithAuditSink(func(event zenodopublish.AuditEvent) {
 		audits = append(audits, event)
 	}))
@@ -107,6 +127,10 @@ func run(ctx context.Context, live bool) (result evidence, runErr error) {
 	published := false
 	versionDraftID := ""
 	defer func() {
+		if result.PublicationState == "unknown" {
+			result.DraftCleanup = "requires-inspection"
+			return
+		}
 		if !published {
 			if err := transfer.DeleteDraft(context.WithoutCancel(ctx), draft.ID); err != nil {
 				result.DraftCleanup = "failed"
@@ -166,9 +190,16 @@ func run(ctx context.Context, live bool) (result evidence, runErr error) {
 	publishRequest.Confirmation = publishPreview.Plan.Confirmation
 	publishedResult, err := publication.Execute(ctx, publishRequest, now)
 	if err != nil {
+		var partial *zenodopublish.PartialPublicationError
+		if errors.As(err, &partial) {
+			result.PublicationState = "unknown"
+		} else {
+			result.PublicationState = "not-published"
+		}
 		return result, fmt.Errorf("publish sandbox record: %w", err)
 	}
 	published = true
+	result.PublicationState = "published"
 	result.DraftCleanup = "not-applicable-published"
 	result.PublishedDOI = publishedResult.DOI
 
@@ -186,9 +217,6 @@ func run(ctx context.Context, live bool) (result evidence, runErr error) {
 	}
 	result.VersionDiscarded = true
 	result.ValidationLevel = "live-validated"
-	for _, audit := range audits {
-		result.AuditOutcomes = append(result.AuditOutcomes, string(audit.Action)+":"+audit.Outcome)
-	}
 	return result, nil
 }
 
@@ -222,8 +250,10 @@ func (result evidence) markdown() string {
 
 - Date: %s
 - Validation level: %s
+- Run outcome: %s
 - Host: %s
-- Published sandbox record ID: %s
+- Publication state: %s
+- Sandbox record or draft ID: %s
 - Reserved DOI: %s
 - Published DOI: %s
 - Validation file: %d bytes, %s
@@ -238,7 +268,9 @@ published sandbox record remains available and is never described as disposable
 or deleted. Only the unpublished new-version draft is discarded. Evidence omits
 the token, confirmation challenges, metadata description, and authenticated
 response bodies.
-`, result.Date, result.ValidationLevel, result.SandboxHost, result.RecordID,
+An unknown publication state requires provider inspection before any retry or
+cleanup. A failed run is not evidence of successful live validation.
+`, result.Date, result.ValidationLevel, result.Outcome, result.SandboxHost, result.PublicationState, result.RecordID,
 		result.ReservedDOI, result.PublishedDOI, result.FileBytes, result.FileSHA256,
 		result.VersionDraftID, result.VersionDiscarded, result.DraftCleanup, audits)
 }

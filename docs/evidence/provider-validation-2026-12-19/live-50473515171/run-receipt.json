@@ -1,0 +1,99 @@
+{
+  "schemaVersion": 1,
+  "scope": "authorized synthetic Zenodo Sandbox transfer revalidation",
+  "sourceCommit": "9d0d5e799d5d8d8d628641bd3eae2b2916cdee07",
+  "sourceTree": "8a05f282c90f40ef2dd9b0184525cba69fa5cac3",
+  "runId": 50473515171,
+  "runAttempt": 1,
+  "runUrl": "https://github.com/edithatogo/osf-cli-go/actions/runs/50473515171",
+  "branch": "renovate/github-actions",
+  "event": "workflow_dispatch",
+  "startedAt": "2026-12-19T09:58:18Z",
+  "completedObservation": "2026-12-19T09:59:48Z",
+  "conclusion": "failure",
+  "inputs": {
+    "zenodo_transfer": true,
+    "zenodo_publication": false,
+    "cross_provider_copy": false,
+    "osf_production": false
+  },
+  "jobs": [
+    {
+      "id": 155739730446,
+      "name": "offline-report",
+      "html_url": "https://github.com/edithatogo/osf-cli-go/actions/runs/50473515171/job/155739730446",
+      "status": "completed",
+      "conclusion": "failure",
+      "started_at": "2026-12-19T09:58:28Z",
+      "completed_at": "2026-12-19T09:58:33Z"
+    },
+    {
+      "id": 155739730679,
+      "name": "zenodo-transfer",
+      "html_url": "https://github.com/edithatogo/osf-cli-go/actions/runs/50473515171/job/155739730679",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-19T09:59:32Z",
+      "completed_at": "2026-12-19T09:59:48Z"
+    },
+    {
+      "id": 155739731598,
+      "name": "zenodo-publication",
+      "html_url": "https://github.com/edithatogo/osf-cli-go/actions/runs/50473515171/job/155739731598",
+      "status": "completed",
+      "conclusion": "skipped",
+      "started_at": "2026-12-19T09:58:21Z",
+      "completed_at": "2026-12-19T09:58:20Z"
+    },
+    {
+      "id": 155739731666,
+      "name": "osf-production",
+      "html_url": "https://github.com/edithatogo/osf-cli-go/actions/runs/50473515171/job/155739731666",
+      "status": "completed",
+      "conclusion": "skipped",
+      "started_at": "2026-12-19T09:58:21Z",
+      "completed_at": "2026-12-19T09:58:20Z"
+    },
+    {
+      "id": 155739731837,
+      "name": "cross-provider-copy",
+      "html_url": "https://github.com/edithatogo/osf-cli-go/actions/runs/50473515171/job/155739731837",
+      "status": "completed",
+      "conclusion": "skipped",
+      "started_at": "2026-12-19T09:58:21Z",
+      "completed_at": "2026-12-19T09:58:20Z"
+    }
+  ],
+  "artifact": {
+    "artifactId": 17303559490,
+    "artifactName": "zenodo-transfer-evidence-9d0d5e799d5d8d8d628641bd3eae2b2916cdee07-50473515171-1",
+    "artifactUrl": "https://github.com/edithatogo/osf-cli-go/actions/runs/50473515171/artifacts/17303559490",
+    "archiveSHA256": "sha256:64805597784fa4a63a4ddc2391fd7df99a52427cbac394cd9573a411c3092296",
+    "expiresAt": "2027-03-19T09:58:20Z",
+    "path": "docs/evidence/provider-validation-2026-12-19/live-50473515171/zenodo-transfer-evidence.md",
+    "sha256": "sha256:09b12fcf77db46f9a083d41914fc35fb2d6d74cb5fd60f349f4e0baf259887ff",
+    "modified": false
+  },
+  "acceptedClaims": [
+    "zenodo-sandbox-transfer"
+  ],
+  "transfer": {
+    "generatedAt": "2026-12-19T09:59:38Z",
+    "mode": "live",
+    "baseHost": "sandbox.zenodo.org",
+    "create": "passed",
+    "upload": "passed",
+    "verifiedDownload": "passed",
+    "resumableDownload": "passed",
+    "bytes": 1048576,
+    "checksum": "md5:1ac2650235285a74ba607349700c32d0",
+    "uploadRetries": 0,
+    "resumed": true,
+    "cleanup": "passed; disposable unpublished draft deleted",
+    "resourceDisposition": "deleted"
+  },
+  "independentReview": "accepted; all five original receipt stages, checksum and source/run/artifact identities verified",
+  "offlineReport": "The independent offline-report job failed on the still-unrenewed transfer claim. The overall run is not claimed as success; transfer passed and its new receipt supports subsequent claim renewal.",
+  "publicationReplay": false,
+  "productionOSFRequested": false
+}
