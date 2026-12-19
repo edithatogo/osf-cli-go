@@ -2,7 +2,8 @@
 
 ## Language And Runtime
 
-- Go 1.26.x, matching the local toolchain currently available in this workspace.
+- Minimum module language version: Go 1.26.0. The preferred toolchain is Go 1.27.5 for the current standard-library security fixes.
+- CI uses golangci-lint v2.16.0, whose upstream release is built with Go 1.27, so it can analyze the preferred toolchain without raising the supported module minimum.
 - Cobra is the approved CLI router for nested commands, help output, command-specific flags, and future completions.
 - Keep dependencies deliberate and documented. Do not add a dependency unless it supports the CLI contract, OSF API integration, testing, release automation, or security/quality gates.
 - Public module path: `github.com/edithatogo/osf-cli-go`.
@@ -85,6 +86,8 @@
   strict parsing, and a dedicated parser fuzz target without live harvesting.
 
 ## Tooling
+
+- PR CI builds the digest-pinned MCP container and checks its packaged entrypoint and non-root user. The build job has read-only repository permissions, uses no registry login, and does not publish an image.
 
 - Format: `go fmt ./...`
 - Test: `go test ./...`

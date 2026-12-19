@@ -1,0 +1,91 @@
+{
+  "schema_version": 1,
+  "base_commit": "4201abcfd0c95749feddc24abea1d81767c9f474",
+  "review_status": "independent review clean",
+  "reviewer": "/root/provider_review",
+  "live_requests": false,
+  "go_version": "1.27.5",
+  "unit_test": {
+    "command": [
+      "go",
+      "test",
+      "./internal/zenodotransfer",
+      "./internal/crossprovider",
+      "./tools/zenodosandboxvalidation",
+      "./tools/crossprovidervalidation",
+      "./tools/zenodopublicationvalidation"
+    ],
+    "exit_code": 0,
+    "observed_result": "All five packages passed after final case-insensitive header stripping change."
+  },
+  "race_test": {
+    "command": [
+      "go",
+      "test",
+      "-race",
+      "./internal/zenodotransfer",
+      "./internal/crossprovider",
+      "./tools/zenodosandboxvalidation",
+      "./tools/crossprovidervalidation",
+      "./tools/zenodopublicationvalidation"
+    ],
+    "chunk_id": "ae2393",
+    "wall_time_seconds": 3.0355e-05,
+    "exit_code": 0,
+    "original_token_count": 92,
+    "output": "ok  \tgithub.com/edithatogo/osf-cli-go/internal/zenodotransfer\t1.081s\nok  \tgithub.com/edithatogo/osf-cli-go/internal/crossprovider\t1.030s\nok  \tgithub.com/edithatogo/osf-cli-go/tools/zenodosandboxvalidation\t1.023s\nok  \tgithub.com/edithatogo/osf-cli-go/tools/crossprovidervalidation\t1.059s\nok  \tgithub.com/edithatogo/osf-cli-go/tools/zenodopublicationvalidation\t1.037s\n"
+  },
+  "vet": {
+    "status": "fulfilled",
+    "value": {
+      "chunk_id": "502efd",
+      "wall_time_seconds": 0.21643801,
+      "exit_code": 0,
+      "original_token_count": 0,
+      "output": ""
+    }
+  },
+  "anti_stub": {
+    "status": "fulfilled",
+    "value": {
+      "chunk_id": "4f86b6",
+      "wall_time_seconds": 0.13741938,
+      "exit_code": 0,
+      "original_token_count": 0,
+      "output": ""
+    }
+  },
+  "regressions": [
+    "GET-only exact HTTPS Sandbox EOS gateway",
+    "Range and byte/checksum verification",
+    "Authorization/proxy/cookie/referrer stripping including noncanonical callback map keys",
+    "Cookie jar disabled only for download client",
+    "API reads/writes/uploads retain origin boundary",
+    "Direct CDN URLs remain rejected",
+    "HTTP/alternate port/userinfo/fragment/other-host rejection",
+    "Gateway cannot bounce back to API",
+    "Caller redirect constraints and hard ten-hop cap",
+    "Full signed bare query redaction with error cause preserved"
+  ],
+  "test_development_note": "A mixed-case header regression was observed failing before the case-insensitive deletion fix, then passed afterward. One prior attempt was interrupted by workspace reconnection and is not claimed as completed.",
+  "files": [
+    {
+      "path": "internal/zenodotransfer/client.go",
+      "sha256": "3c07ea194090bebe5c2f1c5fa827920a8eff831b9a9a5a1714c0be14b3efa8a9",
+      "git_blob_sha1": "bd0f66010475c419bd80f3e5925ba04b8a23b4b0",
+      "bytes": 31151
+    },
+    {
+      "path": "internal/zenodotransfer/download_http.go",
+      "sha256": "cc14bc555b99a920315c0648a32463681d1cdfbfb2b8342a7720229d5b08b8fd",
+      "git_blob_sha1": "b5e59441580d1aaa10df22672b7f1fc2debdb38d",
+      "bytes": 3585
+    },
+    {
+      "path": "internal/zenodotransfer/download_http_test.go",
+      "sha256": "8d15784097cdf0a4ca801e727df3e57e005cc6d51a90229c3e7cc3a0129c3322",
+      "git_blob_sha1": "dfe96593be29bfaf12a8b6dc38b660010ad301cf",
+      "bytes": 13566
+    }
+  ]
+}

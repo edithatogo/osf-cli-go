@@ -1,0 +1,502 @@
+{
+  "schema_version": 1,
+  "repository": "edithatogo/osf-cli-go",
+  "tracking_issue": "https://github.com/edithatogo/repository-standards/issues/59",
+  "status": "source_candidate_pending_receipt",
+  "decision_log": "../scorecard-remediation.md",
+  "baseline_report": {
+    "date": "2026-12-14T21:34:50Z",
+    "repo": {
+      "name": "github.com/edithatogo/osf-cli-go",
+      "commit": "61627dbbc358b99292cf1b1d7a291aa316361c3c"
+    },
+    "scorecard": {
+      "version": "v5.5.0",
+      "commit": "c395761df6afe1a69e476bc60a013a94bcbc153f"
+    },
+    "score": 6.9,
+    "checks": [
+      {
+        "name": "Security-Policy",
+        "score": 10,
+        "reason": "security policy file detected",
+        "details": [
+          "Info: security policy file detected: SECURITY.md:1",
+          "Info: Found linked content: SECURITY.md:1",
+          "Info: Found disclosure, vulnerability, and/or timelines in security policy: SECURITY.md:1",
+          "Info: Found text in security policy: SECURITY.md:1"
+        ],
+        "documentation": {
+          "url": "https://github.com/ossf/scorecard/blob/c395761df6afe1a69e476bc60a013a94bcbc153f/docs/checks.md#security-policy",
+          "short": "Determines if the project has published a security policy."
+        }
+      },
+      {
+        "name": "Code-Review",
+        "score": 0,
+        "reason": "Found 0/24 approved changesets -- score normalized to 0",
+        "details": null,
+        "documentation": {
+          "url": "https://github.com/ossf/scorecard/blob/c395761df6afe1a69e476bc60a013a94bcbc153f/docs/checks.md#code-review",
+          "short": "Determines if the project requires human code review before pull requests (aka merge requests) are merged."
+        }
+      },
+      {
+        "name": "Dependency-Update-Tool",
+        "score": 10,
+        "reason": "update tool detected",
+        "details": [
+          "Info: detected update tool: RenovateBot: renovate.json:1"
+        ],
+        "documentation": {
+          "url": "https://github.com/ossf/scorecard/blob/c395761df6afe1a69e476bc60a013a94bcbc153f/docs/checks.md#dependency-update-tool",
+          "short": "Determines if the project uses a dependency update tool."
+        }
+      },
+      {
+        "name": "Dangerous-Workflow",
+        "score": 10,
+        "reason": "no dangerous workflow patterns detected",
+        "details": null,
+        "documentation": {
+          "url": "https://github.com/ossf/scorecard/blob/c395761df6afe1a69e476bc60a013a94bcbc153f/docs/checks.md#dangerous-workflow",
+          "short": "Determines if the project's GitHub Action workflows avoid dangerous patterns."
+        }
+      },
+      {
+        "name": "Maintained",
+        "score": 0,
+        "reason": "0 commit(s) and 1 issue activity found in the last 90 days -- score normalized to 0",
+        "details": null,
+        "documentation": {
+          "url": "https://github.com/ossf/scorecard/blob/c395761df6afe1a69e476bc60a013a94bcbc153f/docs/checks.md#maintained",
+          "short": "Determines if the project is \"actively maintained\"."
+        }
+      },
+      {
+        "name": "Binary-Artifacts",
+        "score": 10,
+        "reason": "no binaries found in the repo",
+        "details": null,
+        "documentation": {
+          "url": "https://github.com/ossf/scorecard/blob/c395761df6afe1a69e476bc60a013a94bcbc153f/docs/checks.md#binary-artifacts",
+          "short": "Determines if the project has generated executable (binary) artifacts in the source repository."
+        }
+      },
+      {
+        "name": "Pinned-Dependencies",
+        "score": 10,
+        "reason": "all dependencies are pinned",
+        "details": [
+          "Info:  65 out of  65 GitHub-owned GitHubAction dependencies pinned",
+          "Info:  13 out of  13 third-party GitHubAction dependencies pinned",
+          "Info:   2 out of   2 containerImage dependencies pinned",
+          "Info:   1 out of   1 pipCommand dependencies pinned",
+          "Info:   1 out of   1 goCommand dependencies pinned"
+        ],
+        "documentation": {
+          "url": "https://github.com/ossf/scorecard/blob/c395761df6afe1a69e476bc60a013a94bcbc153f/docs/checks.md#pinned-dependencies",
+          "short": "Determines if the project has declared and pinned the dependencies of its build process."
+        }
+      },
+      {
+        "name": "Token-Permissions",
+        "score": 9,
+        "reason": "detected GitHub workflow tokens with excessive permissions",
+        "details": [
+          "Info: jobLevel 'contents' permission set to 'read': .github/workflows/ci.yml:89",
+          "Info: jobLevel 'contents' permission set to 'read': .github/workflows/mcp-registry.yml:16",
+          "Warn: jobLevel 'contents' permission set to 'write': .github/workflows/release-artifacts.yml:160",
+          "Info: jobLevel 'contents' permission set to 'read': .github/workflows/release-security.yml:16",
+          "Info: jobLevel 'contents' permission set to 'read': .github/workflows/scorecard.yml:21",
+          "Info: topLevel 'contents' permission set to 'read': .github/workflows/ci.yml:11",
+          "Info: topLevel 'contents' permission set to 'read': .github/workflows/codeql.yml:12",
+          "Warn: topLevel 'security-events' permission set to 'write': .github/workflows/codeql.yml:13",
+          "Info: topLevel 'actions' permission set to 'read': .github/workflows/codeql.yml:14",
+          "Info: topLevel 'contents' permission set to 'read': .github/workflows/dependency-review.yml:10",
+          "Info: topLevel 'contents' permission set to 'read': .github/workflows/docs.yml:12",
+          "Info: topLevel 'contents' permission set to 'read': .github/workflows/lint.yml:11",
+          "Info: topLevel 'contents' permission set to 'read': .github/workflows/mcp-registry.yml:10",
+          "Info: topLevel 'contents' permission set to 'read': .github/workflows/mcpb-bundles.yml:10",
+          "Info: topLevel 'contents' permission set to 'read': .github/workflows/plugin-archives.yml:10",
+          "Info: topLevel 'contents' permission set to 'read': .github/workflows/provider-validation.yml:28",
+          "Info: topLevel 'contents' permission set to 'read': .github/workflows/release-artifacts.yml:10",
+          "Info: topLevel 'contents' permission set to 'read': .github/workflows/release-security.yml:10",
+          "Info: topLevel permissions set to 'read-all': .github/workflows/scorecard.yml:12",
+          "Info: topLevel 'contents' permission set to 'read': .github/workflows/security.yml:13",
+          "Info: topLevel 'contents' permission set to 'read': .github/workflows/zenodo-api-drift.yml:9"
+        ],
+        "documentation": {
+          "url": "https://github.com/ossf/scorecard/blob/c395761df6afe1a69e476bc60a013a94bcbc153f/docs/checks.md#token-permissions",
+          "short": "Determines if the project's workflows follow the principle of least privilege."
+        }
+      },
+      {
+        "name": "CII-Best-Practices",
+        "score": 0,
+        "reason": "no effort to earn an OpenSSF best practices badge detected",
+        "details": null,
+        "documentation": {
+          "url": "https://github.com/ossf/scorecard/blob/c395761df6afe1a69e476bc60a013a94bcbc153f/docs/checks.md#cii-best-practices",
+          "short": "Determines if the project has an OpenSSF (formerly CII) Best Practices Badge."
+        }
+      },
+      {
+        "name": "Signed-Releases",
+        "score": 0,
+        "reason": "Project has not signed or included provenance with any releases.",
+        "details": [
+          "Warn: release artifact v1.0.0 not signed: https://api.github.com/repos/edithatogo/osf-cli-go/releases/354418713",
+          "Warn: release artifact v1.0.0-rc.1 not signed: https://api.github.com/repos/edithatogo/osf-cli-go/releases/353834534",
+          "Warn: release artifact v0.3.2 not signed: https://api.github.com/repos/edithatogo/osf-cli-go/releases/352756615",
+          "Warn: release artifact v1.0.0 does not have provenance: https://api.github.com/repos/edithatogo/osf-cli-go/releases/354418713",
+          "Warn: release artifact v1.0.0-rc.1 does not have provenance: https://api.github.com/repos/edithatogo/osf-cli-go/releases/353834534",
+          "Warn: release artifact v0.3.2 does not have provenance: https://api.github.com/repos/edithatogo/osf-cli-go/releases/352756615"
+        ],
+        "documentation": {
+          "url": "https://github.com/ossf/scorecard/blob/c395761df6afe1a69e476bc60a013a94bcbc153f/docs/checks.md#signed-releases",
+          "short": "Determines if the project cryptographically signs release artifacts."
+        }
+      },
+      {
+        "name": "Vulnerabilities",
+        "score": 10,
+        "reason": "0 existing vulnerabilities detected",
+        "details": null,
+        "documentation": {
+          "url": "https://github.com/ossf/scorecard/blob/c395761df6afe1a69e476bc60a013a94bcbc153f/docs/checks.md#vulnerabilities",
+          "short": "Determines if the project has open, known unfixed vulnerabilities."
+        }
+      },
+      {
+        "name": "SAST",
+        "score": 9,
+        "reason": "SAST tool detected but not run on all commits",
+        "details": [
+          "Info: SAST configuration detected: CodeQL",
+          "Warn: 29 commits out of 30 are checked with a SAST tool"
+        ],
+        "documentation": {
+          "url": "https://github.com/ossf/scorecard/blob/c395761df6afe1a69e476bc60a013a94bcbc153f/docs/checks.md#sast",
+          "short": "Determines if the project uses static code analysis."
+        }
+      },
+      {
+        "name": "Packaging",
+        "score": 10,
+        "reason": "packaging workflow detected",
+        "details": [
+          "Info: Project packages its releases by way of GitHub Actions.: .github/workflows/mcp-registry.yml:13"
+        ],
+        "documentation": {
+          "url": "https://github.com/ossf/scorecard/blob/c395761df6afe1a69e476bc60a013a94bcbc153f/docs/checks.md#packaging",
+          "short": "Determines if the project is published as a package that others can easily download, install, easily update, and uninstall."
+        }
+      },
+      {
+        "name": "Branch-Protection",
+        "score": 4,
+        "reason": "branch protection is not maximal on development and all release branches",
+        "details": [
+          "Info: 'allow deletion' disabled on branch 'master'",
+          "Info: 'force pushes' disabled on branch 'master'",
+          "Info: 'branch protection settings apply to administrators' is required to merge on branch 'master'",
+          "Info: 'stale review dismissal' is required to merge on branch 'master'",
+          "Warn: branch 'master' does not require approvers",
+          "Warn: codeowners review is not required on branch 'master'",
+          "Warn: 'last push approval' is disabled on branch 'master'",
+          "Info: 'up-to-date branches' is required to merge on branch 'master'",
+          "Info: status check found to merge onto on branch 'master'",
+          "Info: PRs are required in order to make changes on branch 'master'"
+        ],
+        "documentation": {
+          "url": "https://github.com/ossf/scorecard/blob/c395761df6afe1a69e476bc60a013a94bcbc153f/docs/checks.md#branch-protection",
+          "short": "Determines if the default and release branches are protected with GitHub's branch protection settings."
+        }
+      },
+      {
+        "name": "License",
+        "score": 10,
+        "reason": "license file detected",
+        "details": [
+          "Info: project has a license file: LICENSE:0",
+          "Info: FSF or OSI recognized license: Apache License 2.0: LICENSE:0"
+        ],
+        "documentation": {
+          "url": "https://github.com/ossf/scorecard/blob/c395761df6afe1a69e476bc60a013a94bcbc153f/docs/checks.md#license",
+          "short": "Determines if the project has defined a license."
+        }
+      },
+      {
+        "name": "Fuzzing",
+        "score": 10,
+        "reason": "project is fuzzed",
+        "details": [
+          "Info: GoBuiltInFuzzer integration found: internal/download/resume_test.go:404",
+          "Info: GoBuiltInFuzzer integration found: internal/osfapi/client_test.go:227",
+          "Info: GoBuiltInFuzzer integration found: internal/zenodoapi/client_test.go:467",
+          "Info: GoBuiltInFuzzer integration found: internal/zenodoapi/client_test.go:483",
+          "Info: GoBuiltInFuzzer integration found: internal/zenodoapi/client_test.go:492",
+          "Info: GoBuiltInFuzzer integration found: internal/zenodooai/fuzz_test.go:5"
+        ],
+        "documentation": {
+          "url": "https://github.com/ossf/scorecard/blob/c395761df6afe1a69e476bc60a013a94bcbc153f/docs/checks.md#fuzzing",
+          "short": "Determines if the project uses fuzzing."
+        }
+      },
+      {
+        "name": "Contributors",
+        "score": 3,
+        "reason": "project has 1 contributing companies or organizations -- score normalized to 3",
+        "details": [
+          "Info: found contributions from: rare insights"
+        ],
+        "documentation": {
+          "url": "https://github.com/ossf/scorecard/blob/c395761df6afe1a69e476bc60a013a94bcbc153f/docs/checks.md#contributors",
+          "short": "Determines if the project has a set of contributors from multiple organizations (e.g., companies)."
+        }
+      },
+      {
+        "name": "CI-Tests",
+        "score": 10,
+        "reason": "30 out of 30 merged PRs checked by a CI test -- score normalized to 10",
+        "details": null,
+        "documentation": {
+          "url": "https://github.com/ossf/scorecard/blob/c395761df6afe1a69e476bc60a013a94bcbc153f/docs/checks.md#ci-tests",
+          "short": "Determines if the project runs tests before pull requests are merged."
+        }
+      }
+    ]
+  },
+  "retrieval": {
+    "api_url": "https://api.securityscorecards.dev/projects/github.com/edithatogo/osf-cli-go",
+    "method": "Python standard-library urllib.request.urlopen with default TLS certificate verification; no custom SSL context or credentials",
+    "attempts": [
+      {
+        "attempt": 1,
+        "observed_at": "2026-12-18T13:34:57.315197+00:00",
+        "status": 200,
+        "report_date": "2026-12-14T21:34:50Z",
+        "report_commit": "61627dbbc358b99292cf1b1d7a291aa316361c3c"
+      },
+      {
+        "attempt": 2,
+        "observed_at": "2026-12-18T13:35:03.556677+00:00",
+        "status": 200,
+        "report_date": "2026-12-14T21:34:50Z",
+        "report_commit": "61627dbbc358b99292cf1b1d7a291aa316361c3c"
+      }
+    ],
+    "interpretation": "Both HTTP 200 responses returned the same asynchronously published default-branch snapshot. These are baseline reads, not candidate remeasurement."
+  },
+  "hosted_baseline_run": {
+    "url": "https://github.com/edithatogo/osf-cli-go/actions/runs/49398534514",
+    "head": "61627dbbc358b99292cf1b1d7a291aa316361c3c",
+    "event": "schedule",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-14T21:34:40Z"
+  },
+  "protection": {
+    "url": "https://api.github.com/repos/edithatogo/osf-cli-go/rulesets/18803733",
+    "snapshot": {
+      "id": 18803733,
+      "name": "master-quality-gates",
+      "target": "branch",
+      "source_type": "Repository",
+      "source": "edithatogo/osf-cli-go",
+      "enforcement": "active",
+      "conditions": {
+        "ref_name": {
+          "exclude": [],
+          "include": [
+            "refs/heads/master"
+          ]
+        }
+      },
+      "rules": [
+        {
+          "type": "deletion"
+        },
+        {
+          "type": "non_fast_forward"
+        },
+        {
+          "type": "required_linear_history"
+        },
+        {
+          "type": "required_status_checks",
+          "parameters": {
+            "strict_required_status_checks_policy": true,
+            "do_not_enforce_on_create": false,
+            "required_status_checks": [
+              {
+                "context": "test"
+              },
+              {
+                "context": "golangci"
+              },
+              {
+                "context": "govulncheck"
+              },
+              {
+                "context": "build"
+              },
+              {
+                "context": "Analyze Go"
+              },
+              {
+                "context": "CodeQL"
+              },
+              {
+                "context": "Scorecard analysis"
+              },
+              {
+                "context": "dependency-review"
+              },
+              {
+                "context": "codecov/patch"
+              }
+            ]
+          }
+        },
+        {
+          "type": "pull_request",
+          "parameters": {
+            "required_approving_review_count": 0,
+            "dismiss_stale_reviews_on_push": true,
+            "required_reviewers": [],
+            "require_code_owner_review": false,
+            "require_last_push_approval": false,
+            "required_review_thread_resolution": true,
+            "require_extra_approval_for_unattributed_changes": true,
+            "allowed_merge_methods": [
+              "merge",
+              "squash",
+              "rebase"
+            ]
+          }
+        }
+      ],
+      "node_id": "RRS_lACqUmVwb3NpdG9yec5JJtvyzgEe7BU",
+      "created_at": "2026-07-11T20:54:10.481+10:00",
+      "updated_at": "2026-07-31T17:15:08.713+10:00",
+      "bypass_actors": [],
+      "current_user_can_bypass": "never",
+      "_links": {
+        "self": {
+          "href": "https://api.github.com/repos/edithatogo/osf-cli-go/rulesets/18803733"
+        },
+        "html": {
+          "href": "https://github.com/edithatogo/osf-cli-go/rules/18803733"
+        }
+      }
+    }
+  },
+  "receiving_candidate": {
+    "pull_request": "https://github.com/edithatogo/osf-cli-go/pull/142",
+    "branch": "renovate/github-actions",
+    "parent_sha": "f42560dbe441c2ff07b14a4d58e51fa6e1d14b15",
+    "candidate_sha": null,
+    "parent_sha_role": "Existing receiving-candidate parent before this bounded remediation contribution",
+    "status": "source_candidate_pending_receipt"
+  },
+  "candidate_score_deltas": null,
+  "candidate_score_deltas_reason": "The remediation candidate has not been received on the default branch and has no verified current-candidate Scorecard measurement. Published baseline values must not be presented as candidate deltas.",
+  "selected_decisions": [
+    {
+      "priority": 1,
+      "controls": [
+        "Token-Permissions",
+        "checkout credentials"
+      ],
+      "action": "Scope CodeQL and CI permissions to the jobs that need them, keep workflow defaults read-only, and set checkout credential persistence to false.",
+      "status": "source_candidate_pending_receipt",
+      "owner": "repository maintainer",
+      "limits": "Retain required automated checks and necessary release-only publication permissions; do not impose mandatory human approvals."
+    },
+    {
+      "priority": 2,
+      "controls": [
+        "Pinned-Dependencies",
+        "MCP publisher verification"
+      ],
+      "action": "Pin MCP publisher v1.8.37 and verify its downloaded archive SHA-256 before any validate, login or publish command.",
+      "publisher_version": "v1.8.37",
+      "publisher_archive_sha256": "b02fb3df0a3ae35a1ebcf66cf64f367890360ac7a143c8a2a597f541586be4e4",
+      "status": "source_candidate_pending_receipt",
+      "owner": "repository maintainer",
+      "limits": "Do not perform registry login or publication during remediation validation."
+    },
+    {
+      "priority": 3,
+      "controls": [
+        "Scorecard evidence retention",
+        "Scorecard publication boundary"
+      ],
+      "action": "Retain one Scorecard artifact identified by source SHA, workflow run and attempt for 30 days; publish public Scorecard results only for non-PR execution on the default branch.",
+      "artifact_retention_days": 30,
+      "status": "source_candidate_pending_receipt",
+      "owner": "repository maintainer",
+      "limits": "Preserve the required PR Scorecard analysis check and do not treat artifact retention as proof of a successful scan."
+    }
+  ],
+  "residual_decisions": [
+    {
+      "checks": [
+        "Code-Review",
+        "Contributors",
+        "Branch-Protection"
+      ],
+      "disposition": "Retain the documented solo-maintainer model with zero mandatory human approvals and existing automated gates and protections.",
+      "limits": "No alert dismissal is included. The central repository-standards alert-specific exception does not extend to this repository."
+    },
+    {
+      "checks": [
+        "Signed-Releases"
+      ],
+      "disposition": "Future downloadable-binary provenance is deferred to osf-cli-go issue #132 before the next authorised release.",
+      "owner_issue": "https://github.com/edithatogo/osf-cli-go/issues/132",
+      "limits": "Existing GHCR provenance/signing does not prove downloadable-asset provenance. No release, tag, historical asset replacement or signing claim is made."
+    },
+    {
+      "checks": [
+        "Fuzzing",
+        "Packaging"
+      ],
+      "disposition": "Retain existing controls; no additional platform is introduced solely to increase the score."
+    },
+    {
+      "checks": [
+        "CII-Best-Practices"
+      ],
+      "disposition": "No badge or unsupported best-practices assertion is claimed."
+    },
+    {
+      "checks": [
+        "SAST",
+        "Maintained"
+      ],
+      "disposition": "Preserve the baseline's historical SAST coverage and activity observations; no fictional backfill or score-driven activity is claimed."
+    }
+  ],
+  "acceptance_gates": {
+    "local_final_validation": {
+      "status": "not_claimed",
+      "reason": "The local workspace is offline; no completed final local validation of the delivered candidate is asserted."
+    },
+    "hosted_current_candidate_validation": {
+      "status": "pending",
+      "reason": "Receiving checks must pass for the actual final candidate bytes."
+    },
+    "provider_evidence": {
+      "status": "blocked",
+      "issue": "https://github.com/edithatogo/osf-cli-go/issues/153",
+      "reason": "Expired multi-provider evidence remains a merge/release blocker. Preserve freshness and provenance validation; do not refresh timestamps without qualifying evidence."
+    },
+    "merge": {
+      "status": "blocked",
+      "reason": "The candidate remains unreceived, with current-candidate checks and issue #153 acceptance outstanding. No bypass or policy weakening is authorised."
+    }
+  }
+}

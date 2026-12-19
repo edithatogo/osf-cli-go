@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "runtimeSourceCommit": "9d0d5e799d5d8d8d628641bd3eae2b2916cdee07",
+  "runtimeSourceUnchanged": true,
+  "manifestGeneratedAt": "2026-12-19T10:03:47Z",
+  "manifest": {
+    "path": "docs/multi-provider-validation.json",
+    "sha256": "sha256:709ea96e20a1c6e2747bd3d47552453ce44e493ab70dec099bd286bc286290a6"
+  },
+  "report": {
+    "path": "docs/multi-provider-validation-report.md",
+    "sha256": "sha256:d36925cb581fb3e336a54bc136eed2a783714a1f15098d12b6b944faebe4e2a4",
+    "generatedByUnchangedChecker": true
+  },
+  "claimCounts": {
+    "offlineTested": 6,
+    "sandboxValidated": 3,
+    "productionValidated": 0
+  },
+  "localChecks": [
+    {
+      "command": "go run ./tools/checkproviderrelease -report docs/multi-provider-validation-report.md",
+      "exitCode": 0
+    },
+    {
+      "command": "go run ./tools/checkreviews",
+      "exitCode": 0
+    },
+    {
+      "command": "git diff --check",
+      "exitCode": 0
+    }
+  ],
+  "fullSourceChecks": "download-redirect-local-validation.json",
+  "protectedReceivingChecks": "pending on final documentation candidate",
+  "archivePreservation": "Original historical report bytes unchanged; renamed to .md.txt to avoid interpreting relocated links as current documentation."
+}
