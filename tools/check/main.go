@@ -72,9 +72,18 @@ func run(skipRace bool, output io.Writer) error {
 	if runtime.GOOS == "windows" {
 		suffix = ".exe"
 	}
-	// Use the compiler that built this command, not an unrelated PATH executable.
-	goTool := filepath.Join(runtime.GOROOT(), "bin", "go"+suffix)
-	gofmt := filepath.Join(runtime.GOROOT(), "bin", "gofmt"+suffix)
+	// Resolve the toolchain selected by Go for this repository, then keep go and
+	// gofmt paired even when GOTOOLCHAIN selected a downloaded toolchain.
+	root, err := exec.Command("go", "env", "GOROOT").Output()
+	if err != nil {
+		return fmt.Errorf("resolve Go toolchain: %w", err)
+	}
+	goroot := strings.TrimSpace(string(root))
+	if !filepath.IsAbs(goroot) {
+		return fmt.Errorf("Go returned a non-absolute toolchain root: %q", goroot)
+	}
+	goTool := filepath.Join(goroot, "bin", "go"+suffix)
+	gofmt := filepath.Join(goroot, "bin", "gofmt"+suffix)
 	dirs, err := exec.Command(goTool, "list", "-f", "{{.Dir}}", "./...").Output()
 	if err != nil {
 		return fmt.Errorf("list repository packages: %w", err)
@@ -90,17 +99,23 @@ func run(skipRace bool, output io.Writer) error {
 	if len(files) == 0 {
 		return fmt.Errorf("no Go source files found")
 	}
-	fmt.Fprintln(output, "== formatting (read only) ==")
+	if _, err := fmt.Fprintln(output, "== formatting (read only) =="); err != nil {
+		return fmt.Errorf("write formatting progress: %w", err)
+	}
 	if err := formatted(files, func(path string) ([]byte, error) {
 		return exec.Command(gofmt, "-l", path).CombinedOutput()
 	}); err != nil {
 		return err
 	}
 	if skipRace {
-		fmt.Fprintln(output, "LOCAL-ONLY EXCLUSION: race tests explicitly skipped; this is not a complete core validation pass.")
+		if _, err := fmt.Fprintln(output, "LOCAL-ONLY EXCLUSION: race tests explicitly skipped; this is not a complete core validation pass."); err != nil {
+			return fmt.Errorf("write race exclusion: %w", err)
+		}
 	}
 	return runChecks(coreChecks(skipRace), func(c check) error {
-		fmt.Fprintf(output, "\n== %s ==\n", c.name)
+		if _, err := fmt.Fprintf(output, "\n== %s ==\n", c.name); err != nil {
+			return fmt.Errorf("write check progress: %w", err)
+		}
 		cmd := exec.Command(goTool, c.args...)
 		cmd.Stdout, cmd.Stderr = output, output
 		return cmd.Run()
