@@ -125,6 +125,32 @@ acceptance and ownership. Neither is silently completed by this work.
 
 ## Verification and closure
 
+### Continuation on 19 December 2026
+
+The existing receiver now includes source `81fcd309`, which preserves failed
+provider-validation receipts, records uncertain publication for inspection, and
+retains artifacts separately for each run attempt. Independent source review and
+the complete offline test/race/fuzz/vet/build suite passed. The compact
+[offline receipt](evidence/provider-validation-2026-12-19/offline-validation.json)
+binds results to that immutable source. Coverage was measured locally at 76.8%;
+this does not substitute for the required hosted Codecov context.
+
+Six offline claims have genuine fresh receipts. The three historical sandbox
+claims remain unchanged and stale. The unchanged provider checker now identifies
+`zenodo-sandbox-transfer` as stale after partial renewal; receiving acceptance
+still fails. A fresh authenticated settings observation confirmed that the
+existing provider environments and repository have no stored credentials. The
+owner's instruction covers the described synthetic sandbox validation, including
+the retained sandbox publication; credential entry is the remaining execution
+prerequisite.
+
+The [phase review](https://github.com/edithatogo/osf-cli-go/blob/renovate/github-actions/conductor/tracks/repo-quality-automation_20260502/provider-renewal-review-20261219.md)
+and [operator handoff](https://github.com/edithatogo/osf-cli-go/blob/renovate/github-actions/conductor/tracks/repo-quality-automation_20260502/provider-revalidation-handoff-20261219.md)
+record the completed source work and exact next steps. No numeric default-branch
+Scorecard improvement or completed live validation is claimed.
+
+### Initial and receiving observations
+
 The exact parent of these repairs already passed hosted vulnerability scanning,
 CodeQL, lint, dependency review, Scorecard, documentation and container build.
 Its [test job](https://github.com/edithatogo/osf-cli-go/actions/runs/49941934336/job/153931927640)

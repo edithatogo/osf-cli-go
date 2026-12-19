@@ -47,9 +47,9 @@ requested completion of the remaining synthetic Zenodo Sandbox validations,
 including the retained sandbox publication. Production OSF remains outside this
 scope. This instruction does not supply missing credentials.
 
-- [~] Task: Preserve sanitized failure receipts for transfer, publication and copy, including partial publication and failed cleanup, and retain workflow artifacts without converting failures into passes.
-- [~] Task: Renew the six offline claim receipts with current source tests and a fresh observation of the provider environments; preserve all historical evidence and stale sandbox claim identities until revalidated.
-- [ ] Task: Complete independent review and required local gates for the source and evidence changes; bind each receipt to the actual tested source.
+- [x] Task: Preserve sanitized failure receipts for transfer, publication and copy, including partial publication and failed cleanup, and retain workflow artifacts without converting failures into passes (source `81fcd309`; independent source review clean).
+- [x] Task: Renew the six offline claim receipts with current source tests and a fresh observation of the provider environments; preserve all historical evidence and stale sandbox claim identities until revalidated (tests bound to `81fcd309`; dated receipt under `docs/evidence/provider-validation-2026-12-19/`).
+- [~] Task: Complete independent review and required local gates for the source and evidence changes; bind each receipt to the actual tested source. Source review, unit/race/fuzz/vet/build and offline contracts passed; the provider-evidence gate remains failed on stale sandbox claims.
 - [ ] Task: Supply the two narrowly scoped Sandbox environment secrets through the owner-controlled credential flow, then run the existing three opt-in jobs on the receiving branch and inspect actual resource dispositions.
 - [ ] Task: Renew the three sandbox claims only from successful durable live receipts, pass all protected receiving checks, merge normally, and complete default-branch Scorecard remeasurement for central #59.
 
