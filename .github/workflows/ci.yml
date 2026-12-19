@@ -36,16 +36,20 @@ jobs:
           go-version-file: go.mod
       - name: Run the portable core validation
         run: go run ./tools/check
+      - name: Enforce scoped source mutations
+        uses: ./.github/actions/source-mutation
       - name: Gate introduced privacy and secret findings
         uses: edithatogo/repository-standards/.github/actions/privacy-secrets@985503bc8eae58e7d6ef36a6e5427d0077e0193c
         with:
           profile: repository
       - name: Coverage summary
         run: |
-          echo "## Coverage" >> "$GITHUB_STEP_SUMMARY"
-          echo '```text' >> "$GITHUB_STEP_SUMMARY"
-          go tool cover -func=coverage.out >> "$GITHUB_STEP_SUMMARY"
-          echo '```' >> "$GITHUB_STEP_SUMMARY"
+          {
+            echo "## Coverage"
+            echo '```text'
+            go tool cover -func=coverage.out
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
       - name: Upload coverage profile
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:

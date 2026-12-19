@@ -66,6 +66,14 @@
 ## Testing
 
 - Unit tests use Go's standard `testing` package.
+- Deterministic generated properties use the standard-library `testing/quick`
+  with checked-in seeds and bounded counts. Metamorphic tests compare documented
+  equivalent representations and changes that must be rejected.
+- Source mutation testing uses upstream Gremlins v0.9.2 as isolated developer/CI
+  tooling, initially scoped to the shared Zenodo identity boundary. It does not
+  become an application dependency. Source mutation and Go input fuzzing have
+  separate claims, budgets and retained reports.
+- Workflow syntax uses upstream actionlint v1.7.12 as isolated tooling.
 - HTTP tests should use `httptest.Server` and fixture JSON instead of live OSF calls.
 - Live API tests, when added, must be opt-in and skipped unless explicit environment variables are present.
 - Concrete repository descriptors must pass the reusable

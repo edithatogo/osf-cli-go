@@ -15,6 +15,15 @@
 - [x] Task: Run quality gates and anti-stub scan
 - [x] Task: Run `$conductor-review`, apply fixes, re-run review, and write phase review evidence
 
+## Phase 4: Bounded fuzzing campaigns (2026-11-20)
+
+- [x] Task: Extend the five existing fuzz targets with native-JSON preservation and resumption-token invariants; all inputs synthetic and bounded.
+- [x] Task: Move input fuzzing campaigns to a path-scoped PR/scheduled/manual workflow with time, worker and memory budgets and retained reproducers.
+- [x] Task: Execute the seven targets, ordinary/race tests, vet and anti-stub checks and record the exact toolchain/results in `phase-4-review.md`.
+- [ ] Task: Verify hosted checks on the candidate head before admission.
+
+No live provider validation, credentials, release action or toolchain upgrade is part of this phase. PR #152 separately owns the Go security toolchain update.
+
 ## Dependency Maintenance: 2026-12-17
 
 - [x] Reconcile the Actions cohort in #142 with the Go 1.27.5 preferred toolchain and matching golangci-lint from #144, the digest-pinned Go 1.27.5 builder from #145, the distroless nonroot digest from #141, and dependency-review v5 from #134.
@@ -94,3 +103,16 @@ Owner: existing PR #151 and issue #132. Preserve the separate #131 testing owner
 - [ ] Task: Receive the existing PR normally and record its exact source/check identities in #132 before claiming completed operational acceptance.
 
 The [source review record](../../../docs/evidence/standards-followthrough-review-2026-12-19.md) describes the prepared candidate. It does not convert interrupted local compilations or the failed full-history privacy audit into passes.
+
+## Phase 5: Deterministic testing follow-through (2026-12-19)
+
+Owner: existing PR #155 and issue #131.
+
+- [~] Task: Add fixed-seed property and metamorphic assertions for provider-qualified identities and native metadata, with synthetic offline inputs.
+- [~] Task: Add bounded source mutation testing with pinned upstream Gremlins, explicit efficacy/coverage gates and retained nonempty reports; keep input fuzzing separately named.
+- [~] Task: Add immutable actionlint execution and reconcile the seven fuzz target pins and artifact policy.
+- [ ] Task: Review the scope, exclusions, failure evidence and runtime budget; rerun targeted tests and source mutations after fixes.
+- [ ] Task: Receive current-head hosted checks and the existing privacy caller before closing #131.
+
+The completed #142 provider receipts and Go toolchain repair are inherited from
+current master. This phase does not replay live validations or publish releases.
