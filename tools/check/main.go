@@ -80,7 +80,7 @@ func run(skipRace bool, output io.Writer) error {
 	}
 	goroot := strings.TrimSpace(string(root))
 	if !filepath.IsAbs(goroot) {
-		return fmt.Errorf("Go returned a non-absolute toolchain root: %q", goroot)
+		return fmt.Errorf("toolchain root is not absolute: %q", goroot)
 	}
 	goTool := filepath.Join(goroot, "bin", "go"+suffix)
 	gofmt := filepath.Join(goroot, "bin", "gofmt"+suffix)
