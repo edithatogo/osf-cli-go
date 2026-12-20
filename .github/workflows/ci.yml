@@ -61,14 +61,6 @@ jobs:
         with:
           name: coverage.out
           path: coverage.out
-      - name: Upload coverage to Codecov
-        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7
-        with:
-          files: coverage.out
-          flags: go
-          fail_ci_if_error: true
-          use_oidc: true
-          slug: edithatogo/osf-cli-go
 
   codecov:
     name: codecov/patch
@@ -91,14 +83,6 @@ jobs:
           go-version-file: go.mod
       - name: Generate coverage profile
         run: go test -count=1 ./... -coverprofile=coverage.out
-      - name: Upload patch coverage to Codecov
-        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7
-        with:
-          files: coverage.out
-          flags: go
-          fail_ci_if_error: true
-          use_oidc: true
-          slug: edithatogo/osf-cli-go
 
   mcp-container-build:
     name: MCP container build
