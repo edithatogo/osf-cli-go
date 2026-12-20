@@ -16,6 +16,8 @@ concurrency:
 
 jobs:
   test:
+    needs: mcp-container-build
+    if: ${{ always() }}
     runs-on: ubuntu-latest
     timeout-minutes: 20
     permissions:
@@ -26,6 +28,10 @@ jobs:
         uses: step-security/harden-runner@1d88384fd173af6ecb012dfd0264a306b711241a # v2.22.4
         with:
           egress-policy: audit
+      - name: Require successful container build and MCP runtime qualification
+        env:
+          CONTAINER_RESULT: ${{ needs.mcp-container-build.result }}
+        run: test "$CONTAINER_RESULT" = success
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           fetch-depth: 0
@@ -36,16 +42,20 @@ jobs:
           go-version-file: go.mod
       - name: Run the portable core validation
         run: go run ./tools/check
+      - name: Enforce scoped source mutations
+        uses: ./.github/actions/source-mutation
       - name: Gate introduced privacy and secret findings
-        uses: edithatogo/repository-standards/.github/actions/privacy-secrets@985503bc8eae58e7d6ef36a6e5427d0077e0193c
+        uses: edithatogo/repository-standards/.github/actions/privacy-secrets@a0f13890bf1dc6e1a5b197fb33e8415eddbb5cf8
         with:
           profile: repository
       - name: Coverage summary
         run: |
-          echo "## Coverage" >> "$GITHUB_STEP_SUMMARY"
-          echo '```text' >> "$GITHUB_STEP_SUMMARY"
-          go tool cover -func=coverage.out >> "$GITHUB_STEP_SUMMARY"
-          echo '```' >> "$GITHUB_STEP_SUMMARY"
+          {
+            echo "## Coverage"
+            echo '```text'
+            go tool cover -func=coverage.out
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
       - name: Upload coverage profile
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
@@ -93,7 +103,7 @@ jobs:
   mcp-container-build:
     name: MCP container build
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
     permissions:
       contents: read
     steps:
@@ -104,20 +114,29 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           persist-credentials: false
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: go.mod
+      - name: Test the pre-publication identity boundary
+        run: python3 -m unittest discover -s scripts -p 'test_container_release.py'
       - name: Build the pinned MCP container
-        run: docker build --file Dockerfile.mcp --tag osf-mcp:ci .
-      - name: Verify the packaged entrypoint and unprivileged user
+        run: docker build --platform linux/amd64 --file Dockerfile.mcp --build-arg REVISION="$GITHUB_SHA" --tag osf-mcp:ci .
+      - name: Resolve the exact local image
+        id: image
         run: |
-          python3 - <<'PY'
-          import json
-          import subprocess
-
-          image = json.loads(subprocess.check_output(
-              ["docker", "image", "inspect", "osf-mcp:ci"], text=True
-          ))[0]
-          config = image["Config"]
-          assert config["Entrypoint"] == ["/osf-mcp"], config["Entrypoint"]
-          assert config["User"] == "nonroot:nonroot", config["User"]
-          assert image["Os"] == "linux", image["Os"]
-          print("MCP container built with the expected entrypoint and unprivileged user")
-          PY
+          set -euo pipefail
+          image_id="$(docker image inspect osf-mcp:ci --format '{{.Id}}')"
+          [[ "$image_id" =~ ^sha256:[0-9a-f]{64}$ ]]
+          echo "id=$image_id" >> "$GITHUB_OUTPUT"
+      - name: Qualify isolated runtime and both MCP stdio profiles
+        env:
+          IMAGE_ID: ${{ steps.image.outputs.id }}
+        run: go run ./tools/checkmcpcontainer -image "$IMAGE_ID" -report "$RUNNER_TEMP/container-runtime/report.json"
+      - name: Retain actual container runtime evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: mcp-container-runtime-${{ github.sha }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/container-runtime
+          if-no-files-found: error
+          retention-days: 90

@@ -9,9 +9,177 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: container-release-${{ github.ref }}
+  cancel-in-progress: false
+
 jobs:
-  container:
+  preflight:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      version: ${{ steps.identity.outputs.version }}
+      version_tag: ${{ steps.identity.outputs.version_tag }}
+    steps:
+      - name: Harden the runner (audit outbound calls)
+        uses: step-security/harden-runner@1d88384fd173af6ecb012dfd0264a306b711241a # v2.22.4
+        with:
+          egress-policy: audit
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: go.mod
+      - uses: ./.github/actions/setup-mcp-publisher
+      - name: Validate server.json
+        run: mcp-publisher validate server.json
+      - name: Bind the selected tag to the descriptor before any registry write
+        id: identity
+        env:
+          RELEASE_REF: ${{ github.ref }}
+          SOURCE_SHA: ${{ github.sha }}
+        run: |
+          python3 scripts/container_release.py preflight \
+            --ref "$RELEASE_REF" --source-sha "$SOURCE_SHA" \
+            --output "$RUNNER_TEMP/container-preflight"
+      - name: Gate provenance, SBOM and registry claims
+        run: |
+          go run ./tools/checkproviderrelease
+          go run ./tools/checkreleasecontract
+      - name: Retain preflight evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: container-preflight-${{ github.sha }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/container-preflight
+          if-no-files-found: error
+          retention-days: 90
+
+  container:
+    needs: preflight
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      packages: write
+    outputs:
+      digest: ${{ steps.build.outputs.digest }}
+      tags: ${{ steps.meta.outputs.tags }}
+    steps:
+      - name: Harden the runner (audit outbound calls)
+        uses: step-security/harden-runner@1d88384fd173af6ecb012dfd0264a306b711241a # v2.22.4
+        with:
+          egress-policy: audit
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4
+      - id: meta
+        uses: docker/metadata-action@dc802804100637a589fabce1cb79ff13a1411302 # v6.2.0
+        with:
+          images: ghcr.io/edithatogo/osf-cli-go-osf-mcp
+          tags: type=semver,pattern={{version}},value=${{ needs.preflight.outputs.version }}
+      - name: Validate all eventual promotion targets
+        env:
+          RELEASE_VERSION: ${{ needs.preflight.outputs.version }}
+          IMAGE_TAGS: ${{ steps.meta.outputs.tags }}
+        run: |
+          python3 scripts/container_release.py targets \
+            --version "$RELEASE_VERSION" --tags "$IMAGE_TAGS" \
+            --output "$RUNNER_TEMP/container-targets"
+      - uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Build an unpromoted candidate with SBOM and provenance
+        id: build
+        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
+        with:
+          context: .
+          file: ./Dockerfile.mcp
+          push: true
+          tags: ghcr.io/edithatogo/osf-cli-go-osf-mcp:rc-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          platforms: linux/amd64
+          build-args: |
+            VERSION=${{ needs.preflight.outputs.version }}
+            REVISION=${{ github.sha }}
+          provenance: mode=max
+          sbom: true
+
+  scan:
+    name: Grype container (amd64)
+    needs: container
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      packages: read
+    outputs:
+      platform_digest: ${{ steps.platform.outputs.digest }}
+    steps:
+      - name: Harden the runner (audit outbound calls)
+        uses: step-security/harden-runner@1d88384fd173af6ecb012dfd0264a306b711241a # v2.22.4
+        with:
+          egress-policy: audit
+      - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4
+      - uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Resolve the immutable platform manifest
+        id: platform
+        env:
+          IMAGE: ghcr.io/edithatogo/osf-cli-go-osf-mcp
+          INDEX_DIGEST: ${{ needs.container.outputs.digest }}
+          SOURCE_SHA: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          [[ "$INDEX_DIGEST" =~ ^sha256:[0-9a-f]{64}$ ]]
+          mkdir -p "$RUNNER_TEMP/container-manifest"
+          docker buildx imagetools inspect "$IMAGE@$INDEX_DIGEST" --raw > "$RUNNER_TEMP/container-manifest/index.json"
+          jq -e --argjson expected '["linux/amd64"]' '
+            [.manifests[] | select(
+              .platform.os != "unknown" or .platform.architecture != "unknown" or
+              .annotations["vnd.docker.reference.type"] != "attestation-manifest") |
+              [.platform.os, .platform.architecture] | join("/")] | sort == ($expected | sort)
+          ' "$RUNNER_TEMP/container-manifest/index.json" > /dev/null
+          digest="$(jq -er '
+            [.manifests[] | select(.platform.os == "linux" and .platform.architecture == "amd64")]
+            | if length == 1 then .[0].digest else error("Expected exactly one runtime platform manifest") end
+            | select(test("^sha256:[0-9a-f]{64}$"))
+          ' "$RUNNER_TEMP/container-manifest/index.json")"
+          jq -n --arg image "$IMAGE" --arg index "$INDEX_DIGEST" --arg digest "$digest" \
+            --arg source "$SOURCE_SHA" \
+            '{image: $image, index: $index, digest: $digest, platform: "linux/amd64", source_commit: $source}' \
+            > "$RUNNER_TEMP/container-manifest/identity.json"
+          echo "image=$IMAGE@$digest" >> "$GITHUB_OUTPUT"
+          echo "digest=$digest" >> "$GITHUB_OUTPUT"
+      - name: Enforce the critical vulnerability gate
+        uses: edithatogo/repository-standards/.github/actions/grype-scan@bc76f1fbe0fa87a1371eadc06b08f54b48c623f7
+        with:
+          image: ${{ steps.platform.outputs.image }}
+          platform: linux/amd64
+          mode: enforce
+          severity-cutoff: critical
+          artifact-name: grype-container-amd64-${{ github.sha }}-${{ github.run_attempt }}
+          output-directory: ${{ runner.temp }}/grype-container-amd64
+          source-sha: ${{ github.sha }}
+      - name: Retain index and platform binding
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: container-manifest-amd64-${{ github.sha }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/container-manifest
+          if-no-files-found: error
+          retention-days: 90
+
+  promote:
+    needs: [preflight, container, scan]
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
     permissions:
       contents: read
       id-token: write
@@ -24,44 +192,83 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           persist-credentials: false
-      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
-        with:
-          go-version-file: go.mod
-      - name: Gate provenance and SBOM on provider claims
-        run: go run ./tools/checkproviderrelease
       - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4
       - uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4
         with:
           registry: ghcr.io
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
-      - id: meta
-        uses: docker/metadata-action@dc802804100637a589fabce1cb79ff13a1411302 # v6.2.0
-        with:
-          images: ghcr.io/edithatogo/osf-cli-go-osf-mcp
-          tags: |
-            type=semver,pattern={{version}}
-            type=ref,event=branch
-      - name: Build and publish image with SBOM and provenance
-        id: build
-        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
-        with:
-          context: .
-          file: ./Dockerfile.mcp
-          push: true
-          tags: ${{ steps.meta.outputs.tags }}
-          build-args: |
-            VERSION=${{ steps.meta.outputs.version }}
-            REVISION=${{ github.sha }}
-          provenance: mode=max
-          sbom: true
       - name: Install Cosign
         uses: sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab # v4.1.4
-      - name: Sign published image keylessly
+      - name: Validate all targets before signing
+        env:
+          RELEASE_VERSION: ${{ needs.preflight.outputs.version }}
+          IMAGE_TAGS: ${{ needs.container.outputs.tags }}
+        run: |
+          python3 scripts/container_release.py targets \
+            --version "$RELEASE_VERSION" --tags "$IMAGE_TAGS" \
+            --output "$RUNNER_TEMP/container-promotion"
+      - name: Sign and verify the scanned candidate identity
         env:
           IMAGE: ghcr.io/edithatogo/osf-cli-go-osf-mcp
-          IMAGE_DIGEST: ${{ steps.build.outputs.digest }}
+          IMAGE_DIGEST: ${{ needs.container.outputs.digest }}
+          EXPECTED_IDENTITY: https://github.com/${{ github.repository }}/.github/workflows/release-security.yml@${{ github.ref }}
         run: |
           set -euo pipefail
-          test -n "$IMAGE_DIGEST"
+          [[ "$IMAGE_DIGEST" =~ ^sha256:[0-9a-f]{64}$ ]]
           cosign sign --yes "$IMAGE@$IMAGE_DIGEST"
+          cosign verify --certificate-oidc-issuer https://token.actions.githubusercontent.com \
+            --certificate-identity "$EXPECTED_IDENTITY" \
+            --output json "$IMAGE@$IMAGE_DIGEST" > "$RUNNER_TEMP/container-promotion/signature.json"
+      - name: Promote the scanned index without rebuilding
+        env:
+          IMAGE: ghcr.io/edithatogo/osf-cli-go-osf-mcp
+          IMAGE_DIGEST: ${{ needs.container.outputs.digest }}
+          PLATFORM_DIGEST: ${{ needs.scan.outputs.platform_digest }}
+          IMAGE_TAGS: ${{ needs.container.outputs.tags }}
+          SOURCE_SHA: ${{ github.sha }}
+          RELEASE_REF: ${{ github.ref }}
+          EXPECTED_IDENTITY: https://github.com/${{ github.repository }}/.github/workflows/release-security.yml@${{ github.ref }}
+        run: |
+          set -euo pipefail
+          [[ "$IMAGE_DIGEST" =~ ^sha256:[0-9a-f]{64}$ ]]
+          [[ "$PLATFORM_DIGEST" =~ ^sha256:[0-9a-f]{64}$ ]]
+          args=()
+          while IFS= read -r tag; do
+            [ -n "$tag" ] && args+=(--tag "$tag")
+          done <<< "$IMAGE_TAGS"
+          [ "${#args[@]}" -gt 0 ]
+          docker buildx imagetools create --prefer-index=false "${args[@]}" "$IMAGE@$IMAGE_DIGEST"
+          while IFS= read -r tag; do
+            [ -n "$tag" ] || continue
+            actual="$(docker buildx imagetools inspect "$tag" --format '{{.Manifest.Digest}}')"
+            [ "$actual" = "$IMAGE_DIGEST" ]
+            echo "Promoted $tag@$actual" >> "$GITHUB_STEP_SUMMARY"
+          done <<< "$IMAGE_TAGS"
+          jq -n --arg image "$IMAGE" --arg index "$IMAGE_DIGEST" --arg platform_digest "$PLATFORM_DIGEST" \
+            --arg source "$SOURCE_SHA" --arg ref "$RELEASE_REF" --arg identity "$EXPECTED_IDENTITY" \
+            --slurpfile tags "$RUNNER_TEMP/container-promotion/targets.json" \
+            '{image: $image, index_digest: $index, platform_digest: $platform_digest,
+              platform: "linux/amd64", source_commit: $source, ref: $ref,
+              certificate_issuer: "https://token.actions.githubusercontent.com",
+              certificate_identity: $identity, verified_promoted_tags: $tags[0]}' \
+            > "$RUNNER_TEMP/container-promotion/receipt.json"
+      - name: Retain actual signature and promotion evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: container-promotion-${{ github.sha }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/container-promotion
+          if-no-files-found: error
+          retention-days: 90
+
+  registry:
+    needs: [preflight, container, promote]
+    permissions:
+      contents: read
+      packages: read
+      id-token: write
+    uses: ./.github/workflows/mcp-registry.yml
+    with:
+      version: ${{ needs.preflight.outputs.version }}
+      image_digest: ${{ needs.container.outputs.digest }}
