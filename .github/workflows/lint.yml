@@ -28,7 +28,7 @@ jobs:
       - name: Install pinned actionlint
         env:
           GOBIN: ${{ runner.temp }}/actionlint-bin
-        run: go install github.com/rhysd/actionlint/cmd/actionlint@v1.7.12
+        run: go install actionlint.kjanat.dev/cmd/actionlint@v1.17.1
       - name: Lint every workflow
         shell: bash
         run: |
