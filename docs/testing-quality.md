@@ -13,7 +13,7 @@ use synthetic local data. They do not contact OSF or Zenodo or qualify a release
 | Metamorphic tests | Equivalent native/qualified/production/Sandbox representations must preserve the identifier; repeated normalization must be idempotent. Non-decimal insertions and changes to origin, kind or URL components must be rejected. JSON indentation and surrounding whitespace may preserve decoded meaning while each original byte representation remains unchanged. |
 | Source mutation testing | Gremlins v0.9.2 changes operators in `internal/zenodoid`, the identity parser shared by CLI and MCP. Both efficacy and mutant coverage must be 100%. An independent report check rejects empty inventories, incomplete or non-killed mutants, unexpected packages and inconsistent totals. This is a scoped gate, not a whole-repository mutation score. |
 | Input fuzzing | Seven native Go targets cover URL, JSON, XML, native metadata and resumption-token boundaries. Ordinary tests replay seeds. Dedicated campaigns run for 30 seconds per target on relevant PRs and 300 seconds weekly/manual; see [fuzzing](fuzzing.md). Input mutation by a fuzzer is distinct from source mutation by Gremlins. |
-| Workflow lint | actionlint v1.7.12 checks all workflows inside the existing required `golangci` job. A syntax failure prevents that context from passing. |
+| Workflow lint | actionlint.kjanat.dev v1.17.1 checks all workflows inside the required `golangci` job, including cache access on reusable calls. A syntax failure prevents that context from passing. |
 | Secret and privacy scanning | The SHA-pinned central Presidio/Gitleaks implementation runs inside required `test` for introduced PR/push changes. Admission requires its current hosted result. The separate scheduled/manual audit covers reachable history and tracked text. A green changed-file scan does not certify all historical content. |
 | Distributed simulation testing | Excluded from this CLI's current scope: it does not own a distributed consensus, replicated state machine or deployed service cluster. Provider requests, resumable transfers and the local compensation saga instead have deterministic fixture/failure tests. Third-party production service behaviour remains the separate opt-in live-validation boundary. Reassess if the repository adds an owned multi-process service or protocol. |
 
@@ -73,7 +73,7 @@ Never lower the threshold just to admit a failing candidate.
 ## Workflow lint and tool identity
 
 ```sh
-go install github.com/rhysd/actionlint/cmd/actionlint@v1.7.12
+go install actionlint.kjanat.dev/cmd/actionlint@v1.17.1
 actionlint
 ```
 
